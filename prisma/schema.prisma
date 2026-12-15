@@ -1,0 +1,590 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// 1. AUTH, RBAC & HRM (M30, M35, M36)
+// ==========================================
+
+model Sequence {
+  key   String @id
+  value Int    @default(0)
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  name        String
+  description String
+  permissions String   // JSON array of permission strings
+  createdAt   DateTime @default(now())
+  users       User[]
+}
+
+model User {
+  notifications Notification[]
+  id           String     @id @default(cuid())
+  code         String     @unique
+  email        String     @unique
+  passwordHash String
+  name         String
+  department   String
+  title        String
+  phone        String?
+  status       String     @default("ACTIVE") // ACTIVE, ON_LEAVE, INACTIVE
+  mfaEnabled   Boolean    @default(true)
+  salaryBase   Int        @default(18000000)
+  roleId       String
+  role         Role       @relation(fields: [roleId], references: [id])
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  assignedLeads Lead[]
+  managedProjects Project[]
+  auditLogs     AuditLog[]
+}
+
+model Notification {
+  id          String    @id @default(cuid())
+  recipientId String?
+  recipient   User?     @relation(fields: [recipientId], references: [id])
+  type        String // NEW_LEAD, LEAD_ASSIGNED, SLA_DUE_SOON, SLA_OVERDUE
+  severity    String    @default("INFO") // INFO, WARNING, CRITICAL
+  title       String
+  body        String
+  targetHref  String    @default("/admin/leads")
+  leadCode    String?
+  isRead      Boolean   @default(false)
+  readAt      DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  actorName String
+  action    String
+  module    String
+  targetId  String?
+  detail    String
+  ipAddress String   @default("127.0.0.1")
+  severity  String   @default("INFO") // INFO, WARNING, CRITICAL
+  createdAt DateTime @default(now())
+}
+
+model AutomationRule {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  name      String
+  trigger   String
+  action    String
+  module    String
+  isActive  Boolean   @default(true)
+  runCount  Int       @default(0)
+  lastRunAt DateTime?
+  createdAt DateTime  @default(now())
+}
+
+// ==========================================
+// 2. CRM & LEADS (M03, M04, Customer 360)
+// ==========================================
+
+model Customer {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  name         String
+  type         String   // SCHOOL, UNIVERSITY, STEM_CENTER, ENTERPRISE, RESEARCH
+  taxCode      String?
+  contactName  String
+  contactEmail String
+  contactPhone String
+  address      String?
+  city         String   @default("Hà Nội")
+  tier         String   @default("STANDARD") // STRATEGIC, GOLD, STANDARD
+  status       String   @default("ACTIVE")   // ACTIVE, PROSPECT, INACTIVE
+  totalRevenue BigInt   @default(0)
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  leads        Lead[]
+  quotations   Quotation[]
+  contracts    Contract[]
+  salesOrders  SalesOrder[]
+  projects     Project[]
+  assets       AssetRecord[]
+  financials   FinancialRecord[]
+}
+
+model ModelOrder {
+  code String @id
+  stage String
+  updated String
+  filename String?
+  data Bytes?
+}
+
+model Lead {
+  id               String    @id @default(cuid())
+  code             String    @unique
+  source           String    @default("DIRECT_WEB") // DIRECT_WEB, ORGANIC_SEARCH, UTM_CAMPAIGN, PAID_CAMPAIGN, REFERRAL_WEB, WEBSITE_RFQ, HOTLINE, REFERRAL, EVENT, EMAIL
+  sourceDetail     String    @default("")
+  utmSource        String?
+  utmMedium        String?
+  utmCampaign      String?
+  landingPath      String?
+  referrerHost     String?
+  contactName      String
+  organization     String
+  email            String
+  phone            String
+  interestType     String    @default("PRODUCT") // PRODUCT, SOLUTION, SERVICE, CUSTOM_RD
+  itemsJson        String    @default("[]")
+  budgetRange      String?
+  message          String
+  status           String    @default("NEW")     // NEW, CONTACTED, QUALIFIED, QUOTED, WON, LOST
+  priority         String    @default("MEDIUM")  // HIGH, MEDIUM, LOW
+  responseDeadlineAt DateTime?
+  reminderSentAt DateTime?
+  escalationCount Int @default(0)
+  lostCategory String?
+  confirmationSentAt DateTime?
+  receiptToken String?
+  firstRespondedAt DateTime?
+  qualifiedAt      DateTime?
+  lostReason       String?
+  assignedToId     String?
+  assignedTo       User?     @relation(fields: [assignedToId], references: [id])
+  customerId       String?
+  customer         Customer? @relation(fields: [customerId], references: [id])
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
+
+// ==========================================
+// 3. PIM, CPQ, CONTRACTS & ORDERS (M07-M10)
+// ==========================================
+
+model Product {
+  id               String   @id @default(cuid())
+  sku              String   @unique
+  slug             String   @unique
+  name             String
+  category         String   // STEM_KIT, IOT_MODULE, ROBOTICS, LAB_EQUIPMENT, 3D_SERVICE, SOFTWARE
+  summary          String
+  description      String
+  specsJson        String   @default("{}")
+  galleryJson      String   @default("[]")
+  videoUrl         String?
+  videoCaption     String?
+  audienceJson     String   @default("{}")
+  packageItemsJson String   @default("{}")
+  documentsJson    String   @default("[]")
+  fulfillmentJson  String   @default("{}")
+  priceVnd         Int      @default(0)
+  costVnd          Int      @default(0)
+  unit             String   @default("Bộ")
+  status           String   @default("PUBLISHED") // PUBLISHED, DRAFT, ARCHIVED
+  featured         Boolean  @default(false)
+  imageUrl         String?
+  stockQty         Int      @default(0)
+  minStockQty      Int      @default(10)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  bomItems         BomItem[]
+  workOrders       WorkOrder[]
+  engDocs          EngineeringDoc[]
+}
+
+model Quotation {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  title       String
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id])
+  status      String   @default("DRAFT") // DRAFT, SENT, APPROVED, REJECTED, EXPIRED
+  subtotalVnd BigInt   @default(0)
+  discountPct Int      @default(0)
+  taxPct      Int      @default(8)
+  totalVnd    BigInt   @default(0)
+  validUntil  DateTime
+  itemsJson   String   @default("[]")
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Contract {
+  id             String   @id @default(cuid())
+  code           String   @unique
+  title          String
+  customerId     String
+  customer       Customer @relation(fields: [customerId], references: [id])
+  valueVnd       BigInt   @default(0)
+  paidVnd        BigInt   @default(0)
+  status         String   @default("ACTIVE") // DRAFT, ACTIVE, COMPLETED, TERMINATED
+  signedDate     DateTime
+  endDate        DateTime
+  milestonesJson String   @default("[]")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model SalesOrder {
+  id              String   @id @default(cuid())
+  code            String   @unique
+  customerId      String
+  customer        Customer @relation(fields: [customerId], references: [id])
+  status          String   @default("PENDING") // PENDING, CONFIRMED, IN_PRODUCTION, READY_TO_SHIP, DELIVERED, CANCELLED
+  totalVnd        BigInt   @default(0)
+  deliveryDate    DateTime
+  shippingAddress String
+  itemsJson       String   @default("[]")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// ==========================================
+// 4. PROJECTS, R&D/PLM, BOM, 3D PRINT, MES (M05, M14-M22)
+// ==========================================
+
+model Project {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  name        String
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id])
+  managerId   String?
+  manager     User?    @relation(fields: [managerId], references: [id])
+  phase       String   @default("DESIGN") // INITIATION, DESIGN, PROTOTYPE, PRODUCTION, DEPLOYMENT, COMPLETED
+  status      String   @default("ON_TRACK") // ON_TRACK, AT_RISK, DELAYED, COMPLETED
+  progressPct Int      @default(0)
+  budgetVnd   BigInt   @default(0)
+  spentVnd    BigInt   @default(0)
+  startDate   DateTime
+  dueDate     DateTime
+  description String
+  tasksJson   String   @default("[]")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  engDocs     EngineeringDoc[]
+  printJobs   PrintJob[]
+  workOrders  WorkOrder[]
+  financials  FinancialRecord[]
+}
+
+model EngineeringDoc {
+  id         String   @id @default(cuid())
+  code       String   @unique
+  title      String
+  category   String   // CAD_3D, PCB_SCHEMATIC, FIRMWARE, DATASHEET, SOP
+  version    String   @default("v1.0")
+  status     String   @default("RELEASED") // DRAFT, IN_REVIEW, RELEASED, OBSOLETE
+  productId  String?
+  product    Product? @relation(fields: [productId], references: [id])
+  projectId  String?
+  project    Project? @relation(fields: [projectId], references: [id])
+  authorName String
+  fileSize   String   @default("2.4 MB")
+  updatedAt  DateTime @updatedAt
+  createdAt  DateTime @default(now())
+}
+
+model BomItem {
+  id             String  @id @default(cuid())
+  bomCode        String
+  productId      String
+  product        Product @relation(fields: [productId], references: [id])
+  componentSku   String
+  componentName  String
+  qtyPerUnit     Float
+  unit           String  @default("Cái")
+  unitCostVnd    Int     @default(0)
+  leadTimeDays   Int     @default(7)
+  stockAvailable Int     @default(0)
+}
+
+model PrintJob {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  printerName  String
+  printerModel String
+  material     String   // PLA+, PETG, ABS, RESIN_TOUGH
+  projectId    String?
+  project      Project? @relation(fields: [projectId], references: [id])
+  partName     String
+  status       String   @default("QUEUED") // PRINTING, QUEUED, COMPLETED, FAILED, MAINTENANCE
+  progressPct  Int      @default(0)
+  estMinutes   Int      @default(120)
+  gramsUsed    Int      @default(85)
+  operatorName String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model WorkOrder {
+  id             String   @id @default(cuid())
+  code           String   @unique
+  productId      String
+  product        Product  @relation(fields: [productId], references: [id])
+  projectId      String?
+  project        Project? @relation(fields: [projectId], references: [id])
+  batchSize      Int      @default(20)
+  passedQty      Int      @default(0)
+  failedQty      Int      @default(0)
+  status         String   @default("PLANNED") // PLANNED, ASSEMBLY, QC_TESTING, PASSED, REWORK
+  serialPrefix   String
+  serialListJson String   @default("[]")
+  qcInspector    String   @default("Kỹ sư QMS")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+// ==========================================
+// 5. INVENTORY, PROCUREMENT, ASSETS & FINANCE (M11-M13, M24-M29)
+// ==========================================
+
+model InventoryItem {
+  id          String   @id @default(cuid())
+  sku         String   @unique
+  name        String
+  warehouse   String   @default("KHO-CHINH-HN")
+  category    String   // COMPONENT, RAW_MATERIAL, FINISHED_GOOD, TOOL
+  quantity    Int      @default(0)
+  minQty      Int      @default(20)
+  unit        String   @default("Cái")
+  unitCostVnd Int      @default(0)
+  locationBin String   @default("A-01-01")
+  updatedAt   DateTime @updatedAt
+}
+
+model Supplier {
+  id           String          @id @default(cuid())
+  code         String          @unique
+  name         String
+  category     String
+  contactName  String
+  email        String
+  phone        String
+  rating       Float           @default(4.8)
+  leadTimeDays Int             @default(5)
+  status       String          @default("ACTIVE")
+  orders       PurchaseOrder[]
+}
+
+model PurchaseOrder {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  supplierId   String
+  supplier     Supplier @relation(fields: [supplierId], references: [id])
+  status       String   @default("ORDERED") // DRAFT, ORDERED, PARTIAL, RECEIVED, CANCELLED
+  totalVnd     BigInt   @default(0)
+  expectedDate DateTime
+  itemsJson    String   @default("[]")
+  createdAt    DateTime @default(now())
+}
+
+model AssetRecord {
+  id           String    @id @default(cuid())
+  serialNumber String    @unique
+  name         String
+  customerId   String?
+  customer     Customer? @relation(fields: [customerId], references: [id])
+  type         String    // WARRANTY, RENTAL, INTERNAL_ASSET
+  status       String    @default("ACTIVE") // ACTIVE, IN_SERVICE, EXPIRING_SOON, EXPIRED, RETURNED
+  startDate    DateTime
+  endDate      DateTime
+  monthlyFeeVnd Int      @default(0)
+  notes        String?
+  createdAt    DateTime  @default(now())
+}
+
+model FinancialRecord {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  type        String    // REVENUE, EXPENSE, INVOICE, PAYROLL
+  category    String
+  projectId   String?
+  project     Project?  @relation(fields: [projectId], references: [id])
+  customerId  String?
+  customer    Customer? @relation(fields: [customerId], references: [id])
+  amountVnd   BigInt    @default(0)
+  status      String    @default("PAID") // PAID, PENDING, OVERDUE
+  dueDate     DateTime
+  description String
+  createdAt   DateTime  @default(now())
+}
+
+// ==========================================
+// 6. WEBSITE CMS (M32)
+// ==========================================
+
+model CmsArticle {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  title         String
+  type          String   // SOLUTION, SERVICE, RESOURCE, NEWS, CASE_STUDY
+  category      String
+  summary       String
+  content       String
+  imageUrl      String?
+  clientSegment String?
+  challengeText String?
+  solutionText  String?
+  resultText    String?
+  status        String   @default("PUBLISHED") // PUBLISHED, DRAFT
+  authorName    String   @default("Ban Biên tập SM-LAB")
+  readTimeMin   Int      @default(5)
+  publishedAt   DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model SiteRevision {
+  id String @id
+  author String
+  created String
+  publishAt String?
+  cancelled Int @default(0)
+  content String
+}
+
+model SiteSetting {
+  id                     String   @id @default("default")
+  companyName            String   @default("Công ty Công nghệ SM-LAB")
+  domain                 String   @default("smlabvn.com")
+  officeAddress          String
+  workshopAddress        String
+  hotline                String
+  email                  String
+  supportEmail           String
+  workingHours           String
+  contactVerificationMsg String
+  warrantyPolicySummary  String
+  safetyStandardsSummary String
+  workshopPhotoUrl       String   @default("/images/company/workshop-electronics-3d.jpg")
+  teamPhotoUrl           String   @default("/images/company/engineering-team.jpg")
+  deploymentPhotoUrl     String   @default("/images/company/stem-lab-deployment.jpg")
+  updatedAt              DateTime @updatedAt
+}
+model LibraryTopic {
+  code String @id
+  content String
+}
+
+model LibraryFile {
+  id String @id
+  code String
+  name String
+  type String
+  paid Int
+  data Bytes
+  preview Bytes?
+}
+
+model LibraryGrant {
+  hash String @id
+  code String
+  customer String
+  expires String
+  @@unique([code,customer])
+}
+
+
+model PortalAccount {
+  id String @id
+  email String @unique
+  name String
+  password String
+  customerId String? @unique
+  attempts Int @default(0)
+  retry String?
+}
+
+model PortalSession {
+  hash String @id
+  account String
+  expires String
+}
+
+model PortalInvite {
+  customerId String @id
+  hash String
+  expires String
+}
+
+model PortalFavorite {
+  account String
+  kind String
+  ref String
+  @@id([account,kind,ref])
+}
+
+model PortalDelivery {
+  id String @id
+  projectId String
+  customerId String
+  name String
+  mime String
+  caption String
+  created String
+  data Bytes
+}
+
+model PortalRequest {
+  code String @id
+  account String
+}
+
+
+model Consultation {
+  code String @id
+  slot String
+  channel String
+  state String
+  reserved String? @unique
+}
+model OrderReview {
+  orderId String @id
+  customerId String
+  stars Int
+  comment String
+  state String
+  created String
+}
+model ProjectStory {
+  projectId String @id
+  title String
+  summary String
+  published String
+}
+model MarketingChannel {
+  id String @id
+  phone String
+}
+
+model FormHit {
+  id Int @id @default(autoincrement())
+  ip String
+  at BigInt
+  @@index([ip,at])
+  @@index([at])
+}
+model FormSubmission {
+  fingerprint String @id
+  code String
+  at BigInt
+  @@index([at])
+}
+
+model CompanyRegistration {
+  id String @id
+  data String
+}

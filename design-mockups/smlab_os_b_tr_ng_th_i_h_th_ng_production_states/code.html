@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMLab OS — Bộ Trạng thái Hệ thống (Production States)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#09658F',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#084361',
+        'on-primary-deep': '#FFFFFF',
+        'primary-tech': '#007BB5',
+        'on-primary-tech': '#FFFFFF',
+        'accent': '#2196C4',
+        'on-accent': '#0F172A',
+        'primary-container': '#EAF5FA',
+        'on-primary-container': '#084361',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-canvas': '#F8FAFC',
+        'on-surface-canvas': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-brand': '#16A34A',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-brand': '#D97706',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-brand': '#0284C7',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-display, .font-headline { font-family: 'Be Vietnam Pro', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+    @keyframes pulse-subtle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .skeleton { animation: pulse-subtle 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="bg-surface border-b border-outline px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center font-display font-bold text-title-md">SM</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-headline text-title-lg text-on-surface">Bộ Trạng thái Hệ thống (Production UI States)</h1>
+            <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container text-label-sm font-semibold">SMLab OS V2.0</span>
+          </div>
+          <p class="text-body-sm text-on-surface-subtle">Chuẩn hóa trải nghiệm Tải dữ liệu (Skeleton), Trạng thái Trống (Empty), Lỗi/Mất kết nối và Từ chối Quyền RBAC (403)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-surface-subtle text-on-surface-subtle text-label-md">Dữ liệu minh họa</span>
+        <span class="px-3 py-1 rounded-full bg-info-container text-on-info-container text-label-md font-medium">Production Ready</span>
+      </div>
+    </header>
+
+    <!-- Main 2x2 Grid -->
+    <main class="flex-1 p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-[1440px] w-full mx-auto">
+
+      <!-- 1. LOADING / SKELETON STATE -->
+      <section class="bg-surface border border-outline rounded-lg p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-outline pb-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">hourglass_top</span>
+            <h2 class="font-title text-title-md text-on-surface">1. Trạng thái Đang tải (Skeleton Loading)</h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container text-label-sm font-medium">Async Fetch</span>
+        </div>
+        <p class="text-body-sm text-on-surface-subtle">Áp dụng khi tải danh sách dự án, bảng BOM/MRP hoặc dữ liệu tài chính để tránh giật layout (CLS = 0).</p>
+
+        <div class="border border-outline rounded-md p-4 bg-surface-canvas flex flex-col gap-4">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-surface border border-outline rounded-md p-3 flex flex-col gap-2">
+              <div class="h-3 w-20 bg-surface-subtle rounded skeleton"></div>
+              <div class="h-6 w-24 bg-outline rounded skeleton"></div>
+            </div>
+            <div class="bg-surface border border-outline rounded-md p-3 flex flex-col gap-2">
+              <div class="h-3 w-24 bg-surface-subtle rounded skeleton"></div>
+              <div class="h-6 w-16 bg-outline rounded skeleton"></div>
+            </div>
+            <div class="bg-surface border border-outline rounded-md p-3 flex flex-col gap-2">
+              <div class="h-3 w-16 bg-surface-subtle rounded skeleton"></div>
+              <div class="h-6 w-20 bg-outline rounded skeleton"></div>
+            </div>
+          </div>
+          <div class="bg-surface border border-outline rounded-md divide-y divide-outline">
+            <div class="p-3 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3 flex-1">
+                <div class="w-8 h-8 rounded bg-surface-subtle skeleton"></div>
+                <div class="flex flex-col gap-1.5 flex-1">
+                  <div class="h-3.5 w-48 bg-outline rounded skeleton"></div>
+                  <div class="h-2.5 w-32 bg-surface-subtle rounded skeleton"></div>
+                </div>
+              </div>
+              <div class="h-6 w-20 rounded-full bg-surface-subtle skeleton"></div>
+            </div>
+            <div class="p-3 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3 flex-1">
+                <div class="w-8 h-8 rounded bg-surface-subtle skeleton"></div>
+                <div class="flex flex-col gap-1.5 flex-1">
+                  <div class="h-3.5 w-56 bg-outline rounded skeleton"></div>
+                  <div class="h-2.5 w-28 bg-surface-subtle rounded skeleton"></div>
+                </div>
+              </div>
+              <div class="h-6 w-24 rounded-full bg-surface-subtle skeleton"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. EMPTY STATE -->
+      <section class="bg-surface border border-outline rounded-lg p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-outline pb-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">inventory_2</span>
+            <h2 class="font-title text-title-md text-on-surface">2. Trạng thái Trống (Empty &amp; Zero-Result)</h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-surface-subtle text-label-sm font-medium">Zero Data</span>
+        </div>
+        <p class="text-body-sm text-on-surface-subtle">Hiển thị khi bộ lọc không có kết quả hoặc phân hệ chưa có bản ghi khởi tạo, luôn kèm hành động tiếp theo rõ ràng.</p>
+
+        <div class="border border-dashed border-outline-strong rounded-md p-8 bg-surface-canvas flex flex-col items-center justify-center text-center gap-3 flex-1">
+          <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined">search_off</span>
+          </div>
+          <div class="max-w-sm">
+            <h3 class="font-title text-title-sm text-on-surface">Không tìm thấy vật tư hoặc linh kiện phù hợp</h3>
+            <p class="text-body-sm text-on-surface-subtle mt-1">Không có mã SKU nào khớp với từ khóa <span class="font-mono text-on-surface">&#34;ESP32-S3-CAM-V9&#34;</span> trong Kho Linh kiện Điện tử.</p>
+          </div>
+          <div class="flex items-center gap-2 mt-2">
+            <button type="button" class="px-3.5 py-2 rounded-md border border-outline bg-surface text-on-surface text-label-md hover:bg-surface-subtle transition">Xóa bộ lọc</button>
+            <button type="button" class="px-3.5 py-2 rounded-md bg-primary text-on-primary text-label-md hover:bg-primary-deep transition flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">add</span>
+              Đề xuất mua hàng (PR)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ERROR & OFFLINE RECOVERY STATE -->
+      <section class="bg-surface border border-outline rounded-lg p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-outline pb-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-error">cloud_off</span>
+            <h2 class="font-title text-title-md text-on-surface">3. Trạng thái Lỗi &amp; Mất kết nối (Error Recovery)</h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-medium">503 / Timeout</span>
+        </div>
+        <p class="text-body-sm text-on-surface-subtle">Thông báo lỗi thân thiện bằng tiếng Việt, kèm mã truy vết sự cố để bộ phận IT/DevOps xử lý nhanh.</p>
+
+        <div class="border border-error-container rounded-md p-6 bg-error-container/30 flex flex-col gap-4 flex-1 justify-between">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-md bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined">warning</span>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-title text-title-sm text-on-surface">Không thể đồng bộ dữ liệu Trạm In 3D (OctoPrint / Klipper Gateway)</h3>
+              <p class="text-body-sm text-on-surface-subtle mt-1">Máy chủ xưởng cơ khí không phản hồi sau 10 giây. Dữ liệu hiển thị lần cuối lúc 09:14:22 hôm nay.</p>
+              <div class="mt-2 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-surface border border-outline text-mono-sm font-mono text-on-surface-subtle">
+                <span>TRACE_ID: ERR-SML-2026-8841</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-outline">
+            <button type="button" class="px-3.5 py-2 rounded-md border border-outline bg-surface text-on-surface text-label-md hover:bg-surface-subtle transition">Báo cáo sự cố IT</button>
+            <button type="button" class="px-3.5 py-2 rounded-md bg-primary text-on-primary text-label-md hover:bg-primary-deep transition flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">refresh</span>
+              Thử kết nối lại
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. RBAC 403 PERMISSION DENIED & MASKED DATA -->
+      <section class="bg-surface border border-outline rounded-lg p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-outline pb-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-warning">shield_lock</span>
+            <h2 class="font-title text-title-md text-on-surface">4. Từ chối Quyền RBAC (403) &amp; Ẩn Dữ liệu Nhạy cảm</h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm font-medium">Security Guard</span>
+        </div>
+        <p class="text-body-sm text-on-surface-subtle">Bảo vệ dữ liệu giá vốn, lương nhân sự và tài liệu R&amp;D mật theo ma trận 18 vai trò nội bộ.</p>
+
+        <div class="border border-warning-container rounded-md p-5 bg-surface-canvas flex flex-col gap-4 flex-1 justify-between">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined">lock</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-on-surface">Quyền truy cập bị giới hạn (HTTP 403 — RBAC Policy)</h3>
+              <p class="text-body-sm text-on-surface-subtle mt-1">Vai trò hiện tại (<span class="font-medium text-on-surface">Kỹ sư Phần cứng R&amp;D</span>) không có quyền xem <span class="font-medium text-on-surface">Biên lợi nhuận gộp &amp; Giá vốn nhà cung cấp</span>.</p>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-outline rounded-md p-3 flex items-center justify-between">
+            <div>
+              <p class="text-label-md text-on-surface-subtle">Giá vốn định mức BOM (BOM-IOT-2026)</p>
+              <p class="font-mono text-title-sm text-on-surface mt-0.5">••• ••• ••• ₫ <span class="text-label-sm text-warning font-label font-medium ml-1">(Đã ẩn theo RBAC)</span></p>
+            </div>
+            <button type="button" class="px-3 py-1.5 rounded-md border border-outline bg-surface-subtle text-on-surface-subtle text-label-md hover:text-on-surface transition">Yêu cầu cấp quyền</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

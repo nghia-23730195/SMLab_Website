@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-canvas text-on-surface font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [role="radio"]:focus-visible {
+    outline: 2px solid #0b57d0;
+    outline-offset: 2px;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  user-select: none;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The label is the touch target for native checkboxes and radio buttons. */
+@media (max-width: 767.98px) {
+  #main-content :is(select, button[aria-pressed], [role="radio"], [role="tab"], [role="option"], input[type="range"]) {
+    min-height: 44px;
+  }
+
+  #main-content label:has(> input:is([type="checkbox"], [type="radio"])) {
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  #main-content label:not(.flex):has(> input[type="checkbox"]) {
+    display: block;
+    padding-block: 10px;
+  }
+}
+
+/* Mục 15: vùng chạm tối thiểu 44×44px trên màn hình cảm ứng (WCAG 2.5.5 / khuyến nghị Apple, Google).
+   Dùng :where() để độ ưu tiên bằng 0, không đè các lớp Tailwind khác. Liên kết nằm trong đoạn văn được giữ nguyên. */
+@media (max-width: 767.98px), (pointer: coarse) {
+  :where(header, #main-content, footer, nav) :where(
+    button,
+    summary,
+    select,
+    input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="range"], [type="color"], [tabindex="-1"]),
+    a.inline-flex, a.flex, a.block, a.inline-block,
+    a.underline, a[class*="hover:underline"], a[class*="hover:text-primary"]
+  ) {
+    min-height: 44px;
+  }
+
+  /* Liên kết chữ đứng riêng (không nằm trong đoạn văn): căn giữa theo chiều dọc để vùng chạm đủ cao. */
+  :where(#main-content, footer, nav) :where(a.underline, a[class*="hover:underline"], a[class*="hover:text-primary"]):not(:where(p, li, td, dd, h1, h2, h3, h4, span) *) {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Nút chỉ có biểu tượng (w-8/w-9/w-10) và ô số lượng hẹp. */
+  :where(header, #main-content) :where(button, a, input):where(.w-8, .w-9, .w-10, .w-12) {
+    min-width: 44px;
+  }
+
+  /* Nút gọn trong thẻ sản phẩm và chip chọn số lượng. */
+  #main-content :where(button):where(.py-1, .py-1\.5, .py-0\.5) {
+    padding-block: 0.625rem;
+  }
+}
+
+/* Mục 19: tôn trọng thiết lập "giảm chuyển động" của hệ điều hành. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

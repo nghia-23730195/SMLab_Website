@@ -1,0 +1,754 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan Điều hành (M01) — SMLab OS | admin.smlabvn.com</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#09658F',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#084361',
+        'on-primary-deep': '#FFFFFF',
+        'primary-tech': '#007BB5',
+        'on-primary-tech': '#FFFFFF',
+        'accent': '#2196C4',
+        'on-accent': '#0F172A',
+        'primary-container': '#EAF5FA',
+        'on-primary-container': '#084361',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-canvas': '#F8FAFC',
+        'on-surface-canvas': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-brand': '#16A34A',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-brand': '#D97706',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-brand': '#0284C7',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- ADMIN SIDEBAR (Expanded: 260px) -->
+    <aside class="w-[260px] shrink-0 bg-surface border-r border-outline min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-4 border-b border-outline flex items-center justify-between">
+          <a href="../admin-dashboard/ExecutiveDashboard.html" aria-label="SMLab OS Admin" class="flex items-center">
+            <svg width="142" height="32" viewBox="0 0 176 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo SM-LAB">
+              <rect x="6" y="6" width="28" height="28" rx="6" fill="#09658F"></rect>
+              <path d="M20 11C16.6863 11 14 13.6863 14 17C14 19.2208 15.2066 21.1599 17 22.1973V24.5C17 25.0523 17.4477 25.5 18 25.5H22C22.5523 25.5 23 25.0523 23 24.5V22.1973C24.7934 21.1599 26 19.2208 26 17C26 13.6863 23.3137 11 20 11Z" fill="#FFFFFF"></path>
+              <rect x="18" y="27" width="4" height="2" rx="1" fill="#FFFFFF"></rect>
+              <text x="46" y="26" fill="#09658F" font-family="&#39;Be Vietnam Pro&#39;, sans-serif" font-weight="700" font-size="19">SM-LAB</text>
+            </svg>
+          </a>
+          <span class="px-2 py-0.5 rounded bg-primary-container text-primary text-label-sm font-mono">OS v2.0</span>
+        </div>
+        <nav aria-label="Điều hướng quản trị" class="p-2 flex flex-col gap-1">
+          <details open class="group">
+            <summary class="list-none cursor-pointer px-2.5 py-2 rounded flex items-center justify-between text-label-lg font-label text-primary font-semibold">
+              <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">dashboard</span><span>1. Điều hành</span></span>
+              <span class="material-symbols-outlined text-body-sm transition-transform group-open:rotate-180">expand_more</span>
+            </summary>
+            <div class="flex flex-col gap-0.5 mt-0.5 pl-1">
+              <a href="../admin-dashboard/ExecutiveDashboard.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded bg-primary-container text-primary font-label text-body-sm font-medium">
+                <span class="material-symbols-outlined text-title-md shrink-0">dashboard</span>
+                <span class="leading-snug">Tổng quan Điều hành (M01)</span>
+              </a>
+            </div>
+          </details>
+          <details class="group">
+            <summary class="list-none cursor-pointer px-2.5 py-2 rounded flex items-center justify-between text-label-lg font-label text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface">
+              <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">storefront</span><span>2. Kinh doanh</span></span>
+              <span class="material-symbols-outlined text-body-sm transition-transform group-open:rotate-180">expand_more</span>
+            </summary>
+            <div class="flex flex-col gap-0.5 mt-0.5 pl-1">
+              <a href="../admin-leads/LeadManagement.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">inbox</span>
+                <span class="leading-snug">Yêu cầu tư vấn &amp; Lead (M04)</span>
+              </a>
+              <a href="../admin-crm/CustomerCRM.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">groups</span>
+                <span class="leading-snug">Khách hàng CRM (M03)</span>
+              </a>
+              <a href="../admin-customer-360/Customer360Profile.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">contact_page</span>
+                <span class="leading-snug">Hồ sơ Khách hàng 360°</span>
+              </a>
+              <a href="../admin-pim/ProductPIM.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">category</span>
+                <span class="leading-snug">Sản phẩm &amp; Dịch vụ PIM (M07)</span>
+              </a>
+              <a href="../admin-cpq/QuotationCPQ.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">request_quote</span>
+                <span class="leading-snug">Báo giá Cấu hình CPQ (M08)</span>
+              </a>
+              <a href="../admin-contracts/ContractManagement.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">description</span>
+                <span class="leading-snug">Quản lý Hợp đồng (M09)</span>
+              </a>
+              <a href="../admin-orders/SalesOrderManagement.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">shopping_bag</span>
+                <span class="leading-snug">Quản lý Đơn hàng (M10)</span>
+              </a>
+            </div>
+          </details>
+          <details class="group">
+            <summary class="list-none cursor-pointer px-2.5 py-2 rounded flex items-center justify-between text-label-lg font-label text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface">
+              <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">engineering</span><span>3. Dự án &amp; Kỹ thuật</span></span>
+              <span class="material-symbols-outlined text-body-sm transition-transform group-open:rotate-180">expand_more</span>
+            </summary>
+            <div class="flex flex-col gap-0.5 mt-0.5 pl-1">
+              <a href="../admin-projects/ProjectManagementDashboard.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">folder_managed</span>
+                <span class="leading-snug">Quản lý Dự án (M05)</span>
+              </a>
+              <a href="../admin-project-detail/ProjectDetailWorkspace.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">task_alt</span>
+                <span class="leading-snug">Chi tiết Dự án (Workspace)</span>
+              </a>
+              <a href="../admin-rnd-vault/RnDAndEngineeringVault.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">science</span>
+                <span class="leading-snug">R&amp;D, PLM &amp; Kho Kỹ thuật</span>
+              </a>
+              <a href="../admin-bom-mrp/BomMrpWorkspace.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">list_alt</span>
+                <span class="leading-snug">Định mức BOM &amp; MRP</span>
+              </a>
+              <a href="../admin-3d-print/PrintFarmManagement.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">view_in_ar</span>
+                <span class="leading-snug">Quản lý Trạm In 3D (M19)</span>
+              </a>
+              <a href="../admin-manufacturing/ManufacturingQMS.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">precision_manufacturing</span>
+                <span class="leading-snug">Sản xuất, QMS &amp; Serial</span>
+              </a>
+            </div>
+          </details>
+          <details class="group">
+            <summary class="list-none cursor-pointer px-2.5 py-2 rounded flex items-center justify-between text-label-lg font-label text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface">
+              <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">inventory_2</span><span>4. Vận hành</span></span>
+              <span class="material-symbols-outlined text-body-sm transition-transform group-open:rotate-180">expand_more</span>
+            </summary>
+            <div class="flex flex-col gap-0.5 mt-0.5 pl-1">
+              <a href="../admin-inventory/InventoryManagement.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">inventory_2</span>
+                <span class="leading-snug">Kho &amp; Tồn kho (M11)</span>
+              </a>
+              <a href="../admin-procurement/ProcurementSuppliers.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">shopping_cart</span>
+                <span class="leading-snug">Mua hàng &amp; Nhà cung cấp</span>
+              </a>
+              <a href="../admin-rental-warranty/RentalAndWarranty.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">devices_other</span>
+                <span class="leading-snug">Cho thuê, Bảo hành &amp; Tài sản</span>
+              </a>
+            </div>
+          </details>
+          <details class="group">
+            <summary class="list-none cursor-pointer px-2.5 py-2 rounded flex items-center justify-between text-label-lg font-label text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface">
+              <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">account_balance</span><span>5. Quản trị DN</span></span>
+              <span class="material-symbols-outlined text-body-sm transition-transform group-open:rotate-180">expand_more</span>
+            </summary>
+            <div class="flex flex-col gap-0.5 mt-0.5 pl-1">
+              <a href="../admin-finance/FinancialManagement.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">account_balance_wallet</span>
+                <span class="leading-snug">Tài chính &amp; Giá thành</span>
+              </a>
+              <a href="../admin-hrm/HumanResourceManagement.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">badge</span>
+                <span class="leading-snug">Quản lý Nhân sự HRM (M30)</span>
+              </a>
+              <a href="../admin-cms/WebsiteCMS.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">web</span>
+                <span class="leading-snug">Quản trị Website CMS (M32)</span>
+              </a>
+              <a href="../admin-ai/SMLabAIAssistant.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">smart_toy</span>
+                <span class="leading-snug">Trợ lý AI SMLab (M34)</span>
+              </a>
+            </div>
+          </details>
+          <details class="group">
+            <summary class="list-none cursor-pointer px-2.5 py-2 rounded flex items-center justify-between text-label-lg font-label text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface">
+              <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-md">admin_panel_settings</span><span>6. Hệ thống</span></span>
+              <span class="material-symbols-outlined text-body-sm transition-transform group-open:rotate-180">expand_more</span>
+            </summary>
+            <div class="flex flex-col gap-0.5 mt-0.5 pl-1">
+              <a href="../admin-automation-audit/AutomationAndAudit.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">bolt</span>
+                <span class="leading-snug">Tự động hóa &amp; Audit Log</span>
+              </a>
+              <a href="../admin-rbac/RolePermissionManagement.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-label text-body-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0">admin_panel_settings</span>
+                <span class="leading-snug">Vai trò &amp; Phân quyền (M36)</span>
+              </a>
+            </div>
+          </details>
+        </nav>
+      </div>
+      <div class="p-4 border-t border-outline bg-surface-canvas">
+        <p class="text-label-md text-on-surface-subtle font-medium">SMLab OS v2.0</p>
+        <p class="text-body-sm text-on-surface-subtle">admin.smlabvn.com</p>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- PERSISTENT TOP BAR -->
+      <header class="h-16 bg-surface border-b border-outline px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm text-on-surface-muted whitespace-nowrap">
+            <span>Điều hành</span>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface font-medium">Tổng quan Điều hành (M01)</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="relative hidden md:block w-64">
+            <span class="material-symbols-outlined absolute left-2.5 top-2 text-on-surface-muted text-title-md" aria-hidden="true">search</span>
+            <input type="search" placeholder="Tìm nhanh dự án, KH, SKU (⌘K)" class="w-full rounded border border-outline bg-surface-canvas pl-8 pr-3 py-1.5 text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+          <button id="quickEntryTriggerBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-deep text-label-md font-label cursor-pointer whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
+            Tạo nhanh
+          </button>
+          <button type="button" aria-label="Thông báo nội bộ" class="relative p-2 rounded border border-outline bg-surface text-on-surface-subtle hover:bg-surface-subtle cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span>
+          </button>
+          <div class="flex items-center gap-2 pl-2 border-l border-outline">
+            <div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center font-label text-label-md font-semibold">NT</div>
+            <div class="hidden sm:block text-left">
+              <p class="text-label-md text-on-surface font-semibold leading-tight">Nguyễn Minh Tuấn</p>
+              <p class="text-label-sm text-on-surface-muted leading-tight">DIRECTOR · Giám đốc</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Page Header & Date Filter -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Trung tâm Điều hành Doanh nghiệp</h1>
+            <p class="text-body-sm text-on-surface-subtle">Tổng hợp chỉ số vận hành, tài chính (phân quyền Giám đốc/Kế toán) và tiến độ dự án — <span class="text-primary font-medium">Dữ liệu minh họa</span></p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <select aria-label="Khoảng thời gian" class="rounded border border-outline-strong bg-surface px-3 py-1.5 text-body-sm text-on-surface">
+              <option>Quý IV / 2026 (01/10 – 31/12/2026)</option>
+              <option>Tháng 12 / 2026</option>
+              <option>Năm tài chính 2026</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- KPI Grid (6 core executive KPIs) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-gutter-md">
+          <article class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="text-label-md text-on-surface-subtle">Doanh thu ghi nhận</span>
+            <p class="font-headline text-title-lg text-on-surface tabular-nums whitespace-nowrap">1.480.000.000 ₫</p>
+            <span class="text-label-sm text-success">+12,4% so với kỳ trước</span>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="text-label-md text-on-surface-subtle">Chi phí &amp; Giá vốn</span>
+            <p class="font-headline text-title-lg text-on-surface tabular-nums whitespace-nowrap">920.500.000 ₫</p>
+            <span class="text-label-sm text-on-surface-muted">Kiểm soát trong định mức</span>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="text-label-md text-on-surface-subtle">Lợi nhuận ước tính</span>
+            <p class="font-headline text-title-lg text-primary tabular-nums whitespace-nowrap">559.500.000 ₫</p>
+            <span class="text-label-sm text-on-surface-muted">Biên lợi nhuận: 37,8%</span>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="text-label-md text-on-surface-subtle">Công nợ phải thu</span>
+            <p class="font-headline text-title-lg text-warning tabular-nums whitespace-nowrap">1.165.000.000 ₫</p>
+            <span class="text-label-sm text-warning">3 hợp đồng đang chạy</span>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="text-label-md text-on-surface-subtle">Dự án đang chạy</span>
+            <p class="font-headline text-headline-sm text-on-surface tabular-nums">14</p>
+            <span class="text-label-sm text-error">2 dự án có rủi ro trễ hạn</span>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="text-label-md text-on-surface-subtle">Chờ phê duyệt</span>
+            <p class="font-headline text-headline-sm text-on-surface tabular-nums">5</p>
+            <span class="text-label-sm text-primary">2 Báo giá · 2 PO · 1 BOM</span>
+          </article>
+        </section>
+
+        <!-- Khung nhập nhanh thông tin (Quick Entry Panel) -->
+        <section id="quickEntrySection" aria-labelledby="quickEntryHeading" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+              </div>
+              <div>
+                <h2 id="quickEntryHeading" class="font-title text-title-md text-on-surface">Khung nhập nhanh thông tin</h2>
+                <p class="text-body-sm text-on-surface-subtle">Ghi nhận tức thì Khách hàng, Dự án, Phiếu Thu/Chi hoặc Đề xuất Vật tư</p>
+              </div>
+            </div>
+            <div role="tablist" aria-label="Loại thông tin nhập nhanh" class="flex flex-wrap items-center gap-1 bg-surface-canvas p-1 rounded border border-outline">
+              <button type="button" role="tab" aria-selected="true" data-qe-tab="lead" class="qe-tab px-3 py-1.5 rounded bg-surface text-primary border border-outline font-label text-label-md font-medium cursor-pointer whitespace-nowrap">Khách hàng / Lead</button>
+              <button type="button" role="tab" aria-selected="false" data-qe-tab="project" class="qe-tab px-3 py-1.5 rounded text-on-surface-subtle hover:text-on-surface font-label text-label-md cursor-pointer whitespace-nowrap">Dự án mới</button>
+              <button type="button" role="tab" aria-selected="false" data-qe-tab="finance" class="qe-tab px-3 py-1.5 rounded text-on-surface-subtle hover:text-on-surface font-label text-label-md cursor-pointer whitespace-nowrap">Thu / Chi nhanh</button>
+              <button type="button" role="tab" aria-selected="false" data-qe-tab="material" class="qe-tab px-3 py-1.5 rounded text-on-surface-subtle hover:text-on-surface font-label text-label-md cursor-pointer whitespace-nowrap">Đề xuất Vật tư</button>
+            </div>
+          </div>
+
+          <form id="quickEntryForm" class="flex flex-col gap-gutter-md">
+            <!-- Panel 1: Khách hàng / Lead -->
+            <div data-qe-panel="lead" class="qe-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm items-end">
+              <div>
+                <label for="qeLeadOrg" class="block text-label-md font-medium text-on-surface mb-1">Tên đơn vị / Trường học</label>
+                <input id="qeLeadOrg" type="text" placeholder="VD: Trường THPT Lê Quý Đôn" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div>
+                <label for="qeLeadContact" class="block text-label-md font-medium text-on-surface mb-1">Người liên hệ</label>
+                <input id="qeLeadContact" type="text" placeholder="VD: Thầy Phạm Văn Minh" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div>
+                <label for="qeLeadPhone" class="block text-label-md font-medium text-on-surface mb-1">Số điện thoại / Zalo</label>
+                <input id="qeLeadPhone" type="tel" placeholder="VD: 090x xxx xxx" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 font-mono text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div>
+                <label for="qeLeadNeed" class="block text-label-md font-medium text-on-surface mb-1">Nhu cầu chính</label>
+                <select id="qeLeadNeed" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 text-body-sm text-on-surface">
+                  <option>Phòng Lab STEM / IoT</option>
+                  <option>Hệ thống Smart Farm</option>
+                  <option>Thiết bị thí nghiệm vật lý</option>
+                  <option>Gia công / In 3D kỹ thuật</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-deep font-label text-label-md font-medium cursor-pointer whitespace-nowrap">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">check</span>
+                  Lưu nhanh
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel 2: Dự án mới -->
+            <div data-qe-panel="project" class="qe-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-sm items-end">
+              <div class="lg:col-span-2">
+                <label for="qePrjName" class="block text-label-md font-medium text-on-surface mb-1">Tên dự án mới</label>
+                <input id="qePrjName" type="text" placeholder="VD: Phòng Lab Robotics KHTN" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 text-body-sm text-on-surface">
+              </div>
+              <div>
+                <label for="qePrjClient" class="block text-label-md font-medium text-on-surface mb-1">Khách hàng</label>
+                <input id="qePrjClient" type="text" placeholder="VD: ĐH Bách Khoa" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 text-body-sm text-on-surface">
+              </div>
+              <div>
+                <label for="qePrjContract" class="block text-label-md font-medium text-on-surface mb-1">Giá trị HĐ (₫)</label>
+                <input id="qePrjContract" type="number" min="0" step="1000000" value="450000000" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 font-mono text-body-sm text-on-surface">
+              </div>
+              <div>
+                <label for="qePrjDeposit" class="block text-label-md font-medium text-on-surface mb-1">Tiền cọc (₫)</label>
+                <input id="qePrjDeposit" type="number" min="0" step="1000000" value="180000000" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 font-mono text-body-sm text-on-surface">
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="text-label-sm text-on-surface-subtle">Còn lại: <strong id="qePrjRemaining" class="font-mono text-warning tabular-nums whitespace-nowrap">270.000.000 ₫</strong></span>
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-deep font-label text-label-md font-medium cursor-pointer whitespace-nowrap">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add_task</span>
+                  Tạo dự án
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel 3: Thu / Chi nhanh -->
+            <div data-qe-panel="finance" class="qe-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm items-end">
+              <div>
+                <label for="qeFinType" class="block text-label-md font-medium text-on-surface mb-1">Loại phiếu</label>
+                <select id="qeFinType" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 text-body-sm text-on-surface">
+                  <option>Phiếu Thu (Cọc / Nghiệm thu)</option>
+                  <option>Phiếu Chi (Mua vật tư / Vận hành)</option>
+                </select>
+              </div>
+              <div>
+                <label for="qeFinProject" class="block text-label-md font-medium text-on-surface mb-1">Mã dự án / Hợp đồng</label>
+                <select id="qeFinProject" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 text-body-sm text-on-surface">
+                  <option>PRJ-2026-001 · Smart Farm IoT</option>
+                  <option>PRJ-2026-002 · Lab STEM KHTN</option>
+                  <option>PRJ-2026-006 · Năng lượng Tái tạo</option>
+                </select>
+              </div>
+              <div>
+                <label for="qeFinAmount" class="block text-label-md font-medium text-on-surface mb-1">Số tiền (₫)</label>
+                <input id="qeFinAmount" type="number" min="0" step="1000000" value="150000000" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 font-mono text-body-sm text-on-surface">
+              </div>
+              <div>
+                <label for="qeFinNote" class="block text-label-md font-medium text-on-surface mb-1">Nội dung / Số UNC</label>
+                <input id="qeFinNote" type="text" placeholder="VD: Thu đợt 2 theo HĐ-2026-001" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 text-body-sm text-on-surface">
+              </div>
+              <div>
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-deep font-label text-label-md font-medium cursor-pointer whitespace-nowrap">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">payments</span>
+                  Ghi nhận
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel 4: Đề xuất Vật tư -->
+            <div data-qe-panel="material" class="qe-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm items-end">
+              <div>
+                <label for="qeMatProject" class="block text-label-md font-medium text-on-surface mb-1">Dự án áp dụng</label>
+                <select id="qeMatProject" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 text-body-sm text-on-surface">
+                  <option>PRJ-2026-001 · Smart Farm IoT</option>
+                  <option>PRJ-2026-002 · Lab STEM KHTN</option>
+                  <option>RND-2026-005 · Phát hiện té ngã AI</option>
+                </select>
+              </div>
+              <div>
+                <label for="qeMatSku" class="block text-label-md font-medium text-on-surface mb-1">Tên / Mã vật tư (SKU)</label>
+                <input id="qeMatSku" type="text" placeholder="VD: ESP32-S3-WROOM-1" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 font-mono text-body-sm text-on-surface">
+              </div>
+              <div>
+                <label for="qeMatQty" class="block text-label-md font-medium text-on-surface mb-1">Số lượng cần</label>
+                <input id="qeMatQty" type="number" min="1" value="20" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 font-mono text-body-sm text-on-surface">
+              </div>
+              <div>
+                <label for="qeMatNote" class="block text-label-md font-medium text-on-surface mb-1">Ghi chú kỹ thuật</label>
+                <input id="qeMatNote" type="text" placeholder="VD: Cần gấp cho lắp ráp tuần 2" class="w-full rounded border border-outline-strong bg-surface px-3 py-2 text-body-sm text-on-surface">
+              </div>
+              <div>
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-deep font-label text-label-md font-medium cursor-pointer whitespace-nowrap">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">inventory_2</span>
+                  Gửi đề xuất
+                </button>
+              </div>
+            </div>
+
+            <!-- Live status feedback strip -->
+            <div id="qeFeedback" class="hidden rounded border border-success bg-success-container px-3 py-2 text-body-sm text-on-success-container flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">check_circle</span>
+                <span id="qeFeedbackText"></span>
+              </div>
+              <span class="text-label-sm font-mono">Vừa xong · Demo UI</span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Charts & Operational Alerts Row -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Revenue vs Expense Chart (Clean CSS Bar Chart) -->
+          <div class="lg:col-span-7 bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Biểu đồ Doanh thu &amp; Chi phí (6 tháng gần nhất)</h2>
+                <p class="text-body-sm text-on-surface-muted">Đơn vị: Triệu VND · Dữ liệu minh họa</p>
+              </div>
+              <div class="flex items-center gap-gutter-md text-label-md">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-primary inline-block"></span>Doanh thu</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-outline-strong inline-block"></span>Chi phí</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-6 gap-gutter-md items-end h-48 pt-4 border-b border-outline pb-2">
+              <div class="flex flex-col items-center gap-1 h-full justify-end">
+                <div class="flex items-end gap-1 w-full justify-center h-36">
+                  <div class="w-4 bg-primary rounded-t h-[55%]"></div>
+                  <div class="w-4 bg-outline-strong rounded-t h-[38%]"></div>
+                </div>
+                <span class="text-label-sm text-on-surface-muted">T07</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end">
+                <div class="flex items-end gap-1 w-full justify-center h-36">
+                  <div class="w-4 bg-primary rounded-t h-[68%]"></div>
+                  <div class="w-4 bg-outline-strong rounded-t h-[44%]"></div>
+                </div>
+                <span class="text-label-sm text-on-surface-muted">T08</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end">
+                <div class="flex items-end gap-1 w-full justify-center h-36">
+                  <div class="w-4 bg-primary rounded-t h-[60%]"></div>
+                  <div class="w-4 bg-outline-strong rounded-t h-[42%]"></div>
+                </div>
+                <span class="text-label-sm text-on-surface-muted">T09</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end">
+                <div class="flex items-end gap-1 w-full justify-center h-36">
+                  <div class="w-4 bg-primary rounded-t h-[82%]"></div>
+                  <div class="w-4 bg-outline-strong rounded-t h-[52%]"></div>
+                </div>
+                <span class="text-label-sm text-on-surface-muted">T10</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end">
+                <div class="flex items-end gap-1 w-full justify-center h-36">
+                  <div class="w-4 bg-primary rounded-t h-[75%]"></div>
+                  <div class="w-4 bg-outline-strong rounded-t h-[48%]"></div>
+                </div>
+                <span class="text-label-sm text-on-surface-muted">T11</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end">
+                <div class="flex items-end gap-1 w-full justify-center h-36">
+                  <div class="w-4 bg-primary rounded-t h-[94%]"></div>
+                  <div class="w-4 bg-outline-strong rounded-t h-[58%]"></div>
+                </div>
+                <span class="text-label-sm text-on-surface-muted font-semibold">T12</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Operational Alerts & Pending Approvals -->
+          <div class="lg:col-span-5 bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-on-surface">Cảnh báo Vận hành &amp; Phê duyệt</h2>
+              <a href="../admin-cpq/QuotationCPQ.html" class="text-label-md text-primary hover:underline">Xem tất cả</a>
+            </div>
+            <div class="flex flex-col divide-y divide-outline">
+              <div class="py-2.5 flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-error text-title-md mt-0.5" aria-hidden="true">warning</span>
+                  <div>
+                    <p class="text-body-sm font-medium text-on-surface">Thiếu hụt linh kiện ESP32-S3-WROOM (Tồn: 12 / Cần: 45)</p>
+                    <p class="text-label-md text-on-surface-muted">MRP · Ảnh hưởng dự án PRJ-2026-004</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm shrink-0">Khẩn cấp</span>
+              </div>
+              <div class="py-2.5 flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-warning text-title-md mt-0.5" aria-hidden="true">pending_actions</span>
+                  <div>
+                    <p class="text-body-sm font-medium text-on-surface">Phê duyệt Báo giá BG-2026-089 (Trường THPT Chuyên KHTN)</p>
+                    <p class="text-label-md text-on-surface-muted">CPQ · Giá trị dự kiến: 185.000.000 ₫</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm shrink-0">Chờ duyệt</span>
+              </div>
+              <div class="py-2.5 flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">science</span>
+                  <div>
+                    <p class="text-body-sm font-medium text-on-surface">Nghiệm thu nội bộ: Bộ thí nghiệm Sóng âm v1.2</p>
+                    <p class="text-label-md text-on-surface-muted">QMS · Đạt 14/14 tiêu chí đo kiểm</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm shrink-0">Đạt chuẩn</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Active Projects Summary Table -->
+        <section class="bg-surface border border-outline rounded-md overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between">
+            <h2 class="font-title text-title-md text-on-surface">Dự án Trọng điểm Đang triển khai (Dữ liệu minh họa)</h2>
+            <a href="../admin-projects/ProjectManagementDashboard.html" class="text-label-md text-primary hover:underline">Mở Quản lý Dự án →</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-canvas border-b border-outline">
+                <tr>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-on-surface-subtle">Mã dự án</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-on-surface-subtle">Tên dự án</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-on-surface-subtle">Khách hàng / Loại</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-on-surface-subtle">Quản lý</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-on-surface-subtle">Tiến độ</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-on-surface-subtle">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline text-body-sm">
+                <tr class="hover:bg-surface-canvas">
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-primary">PRJ-2026-001</td>
+                  <td class="px-gutter-md py-3 font-medium text-on-surface">Hệ thống Smart Farm IoT</td>
+                  <td class="px-gutter-md py-3 text-on-surface-subtle">Trường ĐH Nông Lâm (Minh họa)</td>
+                  <td class="px-gutter-md py-3 text-on-surface-subtle">Lê Hoàng Nam</td>
+                  <td class="px-gutter-md py-3 tabular-nums">72%</td>
+                  <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-label-sm">Đang chế tạo</span></td>
+                </tr>
+                <tr class="hover:bg-surface-canvas">
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-primary">PRJ-2026-002</td>
+                  <td class="px-gutter-md py-3 font-medium text-on-surface">Giải pháp phòng Lab STEM KHTN</td>
+                  <td class="px-gutter-md py-3 text-on-surface-subtle">Trường THPT Nguyễn Huệ (Minh họa)</td>
+                  <td class="px-gutter-md py-3 text-on-surface-subtle">Trần Thu Hà</td>
+                  <td class="px-gutter-md py-3 tabular-nums">45%</td>
+                  <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">Chờ phê duyệt BOM</span></td>
+                </tr>
+                <tr class="hover:bg-surface-canvas">
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-primary">RND-2026-005</td>
+                  <td class="px-gutter-md py-3 font-medium text-on-surface">Hệ thống phát hiện té ngã AI</td>
+                  <td class="px-gutter-md py-3 text-on-surface-subtle">Dự án R&amp;D Nội bộ (Không có KH)</td>
+                  <td class="px-gutter-md py-3 text-on-surface-subtle">Phạm Quốc Bảo</td>
+                  <td class="px-gutter-md py-3 tabular-nums">88%</td>
+                  <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container text-label-sm">Đang kiểm thử</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.qe-tab');
+      const panels = document.querySelectorAll('.qe-panel');
+      const form = document.getElementById('quickEntryForm');
+      const feedback = document.getElementById('qeFeedback');
+      const feedbackText = document.getElementById('qeFeedbackText');
+      const triggerBtn = document.getElementById('quickEntryTriggerBtn');
+      const section = document.getElementById('quickEntrySection');
+      const contractInput = document.getElementById('qePrjContract');
+      const depositInput = document.getElementById('qePrjDeposit');
+      const remainingEl = document.getElementById('qePrjRemaining');
+      let activeTab = 'lead';
+
+      function setActiveTab(tabKey) {
+        activeTab = tabKey;
+        tabs.forEach((btn) => {
+          const isMatch = btn.dataset.qeTab === tabKey;
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          btn.className = isMatch
+            ? 'qe-tab px-3 py-1.5 rounded bg-surface text-primary border border-outline font-label text-label-md font-medium cursor-pointer whitespace-nowrap'
+            : 'qe-tab px-3 py-1.5 rounded text-on-surface-subtle hover:text-on-surface font-label text-label-md cursor-pointer whitespace-nowrap';
+        });
+        panels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.dataset.qePanel !== tabKey);
+        });
+        feedback.classList.add('hidden');
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.qeTab));
+      });
+
+      function updateRemaining() {
+        const c = Number(contractInput.value || 0);
+        const d = Number(depositInput.value || 0);
+        remainingEl.textContent = Math.max(0, c - d).toLocaleString('vi-VN') + ' ₫';
+      }
+      if (contractInput && depositInput) {
+        contractInput.addEventListener('input', updateRemaining);
+        depositInput.addEventListener('input', updateRemaining);
+      }
+
+      if (triggerBtn && section) {
+        triggerBtn.addEventListener('click', () => {
+          section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const firstInput = section.querySelector(`.qe-panel[data-qe-panel="${activeTab}"] input, .qe-panel[data-qe-panel="${activeTab}"] select`);
+          if (firstInput) firstInput.focus();
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let msg = 'Đã ghi nhận thông tin nhanh thành công.';
+          if (activeTab === 'lead') {
+            const org = document.getElementById('qeLeadOrg').value.trim() || 'Khách hàng mới';
+            const contact = document.getElementById('qeLeadContact').value.trim();
+            msg = `Đã lưu nhanh Lead: ${org}${contact ? ' (' + contact + ')' : ''} vào CRM.`;
+          } else if (activeTab === 'project') {
+            const name = document.getElementById('qePrjName').value.trim() || 'Dự án mới';
+            const rem = remainingEl.textContent;
+            msg = `Đã khởi tạo nhanh dự án "${name}" (Tiền còn lại: ${rem}).`;
+          } else if (activeTab === 'finance') {
+            const type = document.getElementById('qeFinType').value;
+            const amt = Number(document.getElementById('qeFinAmount').value || 0).toLocaleString('vi-VN') + ' ₫';
+            msg = `Đã ghi nhận ${type} số tiền ${amt}.`;
+          } else if (activeTab === 'material') {
+            const sku = document.getElementById('qeMatSku').value.trim() || 'Vật tư kỹ thuật';
+            const qty = document.getElementById('qeMatQty').value || '1';
+            msg = `Đã gửi đề xuất vật tư ${sku} (SL: ${qty}) sang bộ phận Kho & MRP.`;
+          }
+          feedbackText.textContent = msg;
+          feedback.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

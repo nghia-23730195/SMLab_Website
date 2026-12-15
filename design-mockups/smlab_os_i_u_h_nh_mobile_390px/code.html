@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMLab OS — Điều hành Mobile (admin.smlabvn.com)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#09658F',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#084361',
+        'on-primary-deep': '#FFFFFF',
+        'primary-tech': '#007BB5',
+        'on-primary-tech': '#FFFFFF',
+        'accent': '#2196C4',
+        'on-accent': '#0F172A',
+        'primary-container': '#EAF5FA',
+        'on-primary-container': '#084361',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-canvas': '#F8FAFC',
+        'on-surface-canvas': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-brand': '#16A34A',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-brand': '#D97706',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-brand': '#0284C7',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-display, .font-headline { font-family: 'Be Vietnam Pro', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface antialiased">
+  <div class="max-w-[390px] mx-auto bg-surface-canvas min-h-[884px] flex flex-col border-x border-outline pb-16" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-md bg-primary-deep text-on-primary-deep flex items-center justify-center font-display font-bold text-title-sm">SM</div>
+        <div>
+          <h1 class="font-title text-title-sm text-on-surface leading-tight">Điều hành SMLab OS</h1>
+          <span class="text-[11px] text-on-surface-subtle">admin.smlabvn.com · M01</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded-full bg-surface-subtle text-on-surface-subtle text-[11px]">Minh họa</span>
+        <button type="button" aria-label="Thông báo" class="w-9 h-9 rounded-md border border-outline bg-surface flex items-center justify-center text-on-surface relative">
+          <span class="material-symbols-outlined">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-error absolute top-1.5 right-1.5"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="p-4 flex flex-col gap-4">
+      <!-- KPI 2x2 Grid -->
+      <section class="grid grid-cols-2 gap-3">
+        <div class="bg-surface border border-outline rounded-lg p-3.5">
+          <p class="text-label-md text-on-surface-subtle">Doanh thu tháng</p>
+          <p class="font-mono text-title-md font-bold text-on-surface mt-1 whitespace-nowrap">2,48 tỷ ₫</p>
+          <span class="text-[11px] text-success font-medium">+14,2% so với T11</span>
+        </div>
+        <div class="bg-surface border border-outline rounded-lg p-3.5">
+          <p class="text-label-md text-on-surface-subtle">Dự án đang chạy</p>
+          <p class="font-mono text-title-md font-bold text-on-surface mt-1">18 dự án</p>
+          <span class="text-[11px] text-warning font-medium">3 mốc sắp đến hạn</span>
+        </div>
+        <div class="bg-surface border border-outline rounded-lg p-3.5">
+          <p class="text-label-md text-on-surface-subtle">Lead chờ xử lý</p>
+          <p class="font-mono text-title-md font-bold text-on-surface mt-1">12 yêu cầu</p>
+          <span class="text-[11px] text-primary font-medium">Từ smlabvn.com</span>
+        </div>
+        <div class="bg-surface border border-outline rounded-lg p-3.5">
+          <p class="text-label-md text-on-surface-subtle">Trạm In 3D</p>
+          <p class="font-mono text-title-md font-bold text-on-surface mt-1">7 / 8 máy</p>
+          <span class="text-[11px] text-success font-medium">Đang hoạt động</span>
+        </div>
+      </section>
+
+      <!-- Pending Approvals -->
+      <section class="bg-surface border border-outline rounded-lg p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface">Phê duyệt nhanh (3)</h2>
+          <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm font-medium">Cần duyệt</span>
+        </div>
+
+        <div class="border border-outline rounded-md p-3 bg-surface-canvas flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-md text-primary font-medium">BG-2026-0142</span>
+            <span class="font-mono text-label-md font-semibold text-on-surface whitespace-nowrap">485.000.000 ₫</span>
+          </div>
+          <p class="text-body-sm text-on-surface">Báo giá Phòng Lab STEM Trường THPT Chuyên Lê Hồng Phong</p>
+          <div class="grid grid-cols-2 gap-2 mt-1">
+            <button type="button" class="py-1.5 rounded-md border border-outline bg-surface text-on-surface text-label-md font-medium">Xem chi tiết</button>
+            <button type="button" class="py-1.5 rounded-md bg-primary text-on-primary text-label-md font-medium">Phê duyệt</button>
+          </div>
+        </div>
+
+        <div class="border border-outline rounded-md p-3 bg-surface-canvas flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-md text-primary font-medium">PR-2026-0089</span>
+            <span class="font-mono text-label-md font-semibold text-on-surface whitespace-nowrap">62.400.000 ₫</span>
+          </div>
+          <p class="text-body-sm text-on-surface">Đề xuất mua 500 module ESP32-S3 &amp; cảm biến công nghiệp</p>
+          <div class="grid grid-cols-2 gap-2 mt-1">
+            <button type="button" class="py-1.5 rounded-md border border-outline bg-surface text-on-surface text-label-md font-medium">Từ chối</button>
+            <button type="button" class="py-1.5 rounded-md bg-primary text-on-primary text-label-md font-medium">Duyệt chi</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alerts -->
+      <section class="bg-surface border border-outline rounded-lg p-4 flex flex-col gap-2.5">
+        <h2 class="font-title text-title-md text-on-surface">Cảnh báo Vận hành</h2>
+        <div class="flex items-start gap-2.5 p-2.5 rounded-md bg-error-container/40 border border-error-container">
+          <span class="material-symbols-outlined text-error text-[18px] mt-0.5">inventory</span>
+          <div>
+            <p class="text-label-md font-medium text-on-surface">Tồn kho thấp: Động cơ Servo MG996R</p>
+            <p class="text-body-sm text-on-surface-subtle">Còn 14 chiếc (Ngưỡng tối thiểu: 50 chiếc)</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Bottom Navigation -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-outline h-14 grid grid-cols-4 items-center">
+      <a href="#" class="flex flex-col items-center justify-center text-primary">
+        <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        <span class="text-[11px] font-medium">Tổng quan</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center text-on-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]">folder_managed</span>
+        <span class="text-[11px]">Dự án</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center text-on-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]">fact_check</span>
+        <span class="text-[11px]">Phê duyệt</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center text-on-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+        <span class="text-[11px]">SMLab AI</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

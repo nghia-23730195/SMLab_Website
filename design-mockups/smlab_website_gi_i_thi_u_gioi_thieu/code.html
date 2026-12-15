@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới thiệu — SM-LAB | smlabvn.com</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#09658F',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#084361',
+        'on-primary-deep': '#FFFFFF',
+        'primary-tech': '#007BB5',
+        'on-primary-tech': '#FFFFFF',
+        'accent': '#2196C4',
+        'on-accent': '#0F172A',
+        'primary-container': '#EAF5FA',
+        'on-primary-container': '#084361',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-canvas': '#F8FAFC',
+        'on-surface-canvas': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-brand': '#16A34A',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-brand': '#D97706',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-brand': '#0284C7',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- PUBLIC HEADER (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg h-[72px] flex items-center justify-between gap-gutter-md">
+        <a href="../public-homepage/PublicHomepage.html" class="flex items-center shrink-0" aria-label="SM-LAB Trang chủ">
+          <svg width="176" height="40" viewBox="0 0 176 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo SM-LAB">
+            <rect x="6" y="6" width="28" height="28" rx="6" fill="#09658F"></rect>
+            <rect x="12" y="2" width="3" height="4" rx="1" fill="#09658F"></rect><rect x="18.5" y="2" width="3" height="4" rx="1" fill="#09658F"></rect><rect x="25" y="2" width="3" height="4" rx="1" fill="#09658F"></rect>
+            <rect x="12" y="34" width="3" height="4" rx="1" fill="#09658F"></rect><rect x="18.5" y="34" width="3" height="4" rx="1" fill="#09658F"></rect><rect x="25" y="34" width="3" height="4" rx="1" fill="#09658F"></rect>
+            <rect x="2" y="12" width="4" height="3" rx="1" fill="#09658F"></rect><rect x="2" y="18.5" width="4" height="3" rx="1" fill="#09658F"></rect><rect x="2" y="25" width="4" height="3" rx="1" fill="#09658F"></rect>
+            <rect x="34" y="12" width="4" height="3" rx="1" fill="#09658F"></rect><rect x="34" y="18.5" width="4" height="3" rx="1" fill="#09658F"></rect><rect x="34" y="25" width="4" height="3" rx="1" fill="#09658F"></rect>
+            <path d="M20 11C16.6863 11 14 13.6863 14 17C14 19.2208 15.2066 21.1599 17 22.1973V24.5C17 25.0523 17.4477 25.5 18 25.5H22C22.5523 25.5 23 25.0523 23 24.5V22.1973C24.7934 21.1599 26 19.2208 26 17C26 13.6863 23.3137 11 20 11Z" fill="#FFFFFF"></path>
+            <rect x="18" y="27" width="4" height="2" rx="1" fill="#FFFFFF"></rect>
+            <text x="48" y="26" fill="#09658F" font-family="&#39;Be Vietnam Pro&#39;, sans-serif" font-weight="700" font-size="20" letter-spacing="0.5">SM-LAB</text>
+          </svg>
+        </a>
+
+        <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../public-homepage/PublicHomepage.html" class="font-label text-label-lg text-on-surface-subtle hover:text-primary py-1 whitespace-nowrap">Trang chủ</a>
+          <a href="../public-about/PublicAboutPage.html" class="font-label text-label-lg text-primary font-semibold border-b-2 border-primary py-1 whitespace-nowrap">Giới thiệu</a>
+          <a href="../public-products/PublicProductCatalog.html" class="font-label text-label-lg text-on-surface-subtle hover:text-primary py-1 whitespace-nowrap">Sản phẩm</a>
+          <a href="../public-services/PublicServiceHub.html" class="font-label text-label-lg text-on-surface-subtle hover:text-primary py-1 whitespace-nowrap">Dịch vụ</a>
+          <a href="../public-solutions/PublicSolutionHub.html" class="font-label text-label-lg text-on-surface-subtle hover:text-primary py-1 whitespace-nowrap">Giải pháp</a>
+          <a href="../public-resources/PublicResourceCenter.html" class="font-label text-label-lg text-on-surface-subtle hover:text-primary py-1 whitespace-nowrap">Tài nguyên</a>
+          <a href="../public-contact/PublicContactPage.html" class="font-label text-label-lg text-on-surface-subtle hover:text-primary py-1 whitespace-nowrap">Liên hệ</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" aria-label="Tìm kiếm" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface text-on-surface-subtle border border-outline hover:bg-surface-subtle cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </button>
+          <button type="button" aria-label="Danh sách yêu cầu báo giá" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface text-on-surface-subtle border border-outline hover:bg-surface-subtle cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment</span>
+            <span aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary text-label-sm tabular-nums">2</span>
+          </button>
+          <button type="button" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-deep text-label-lg font-label cursor-pointer whitespace-nowrap">Yêu cầu báo giá</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Overview -->
+      <section class="bg-surface border border-outline rounded-lg p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-primary uppercase">Giới thiệu Doanh nghiệp</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">SMLab (SM-LAB) — Biến ý tưởng thành công nghệ.</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-subtle max-w-prose">
+            Công ty định hướng công nghệ tập trung vào nghiên cứu, thiết kế, chế tạo và phát triển các giải pháp công nghệ giáo dục STEM, điện tử nhúng, IoT và phần mềm ứng dụng.
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBX5F6pQgcWyQZiQ8S5vKFq4_GTHWPgnvpfDRCuXUU4RRvV_7swPalaoQu5Cn64v5OLPkWbm5RonLBfUBDKeIevTh1cNCkeAEp0J9tVZNXSG2DXzpEmrQMgc9QYuDaIXF5YGVAhaBT3lUPMfdV1CsvOCXDN5gpP5HiDQIfOzxeNqeO7yabO2haCTMelsajq_LOc6MhaZuRtPQmNpDpel1FVyEwuHmOCaHCh0VR0ROE3GfAp18fyMnELVK2ySqo" alt="Không gian nghiên cứu và phát triển kỹ thuật tại SM-LAB" class="w-full h-60 object-cover rounded-md border border-outline">
+        </div>
+      </section>
+
+      <!-- Vision, Mission, Core Values -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">visibility</span>
+          <h2 class="font-title text-title-lg text-on-surface">Tầm nhìn</h2>
+          <p class="text-body-md text-on-surface-subtle">Trở thành đơn vị công nghệ đáng tin cậy trong lĩnh vực nghiên cứu, chế tạo thiết bị giáo dục STEM và giải pháp kỹ thuật ứng dụng tại Việt Nam.</p>
+        </article>
+        <article class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">flag</span>
+          <h2 class="font-title text-title-lg text-on-surface">Sứ mệnh</h2>
+          <p class="text-body-md text-on-surface-subtle">Chuyển hóa ý tưởng khoa học thành sản phẩm thực tiễn, hỗ trợ nhà trường và tổ chức tiếp cận công nghệ một cách trực quan, an toàn và chuẩn mực.</p>
+        </article>
+        <article class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">verified</span>
+          <h2 class="font-title text-title-lg text-on-surface">Giá trị cốt lõi</h2>
+          <p class="text-body-md text-on-surface-subtle">Chuẩn xác kỹ thuật · Thực chứng khoa học · Minh bạch quy trình · Đồng hành bền vững cùng giáo dục.</p>
+        </article>
+      </section>
+
+      <!-- Engineering, Research & Manufacturing Capabilities -->
+      <section class="bg-surface border border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Năng lực Nghiên cứu, Kỹ thuật &amp; Chế tạo</h2>
+          <p class="text-body-md text-on-surface-subtle">Các phân khu năng lực cốt lõi được cấu hình linh hoạt theo từng giai đoạn phát triển của SMLab.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <div class="p-gutter-md bg-surface-canvas border border-outline rounded flex flex-col gap-2">
+            <h3 class="font-title text-title-md text-on-surface">Năng lực Nghiên cứu R&amp;D</h3>
+            <p class="text-body-sm text-on-surface-subtle">Thiết kế thực nghiệm, đo kiểm thông số cảm biến, phân tích dữ liệu khoa học tự nhiên và phát triển nguyên mẫu thử nghiệm.</p>
+          </div>
+          <div class="p-gutter-md bg-surface-canvas border border-outline rounded flex flex-col gap-2">
+            <h3 class="font-title text-title-md text-on-surface">Năng lực Kỹ thuật &amp; Phần mềm</h3>
+            <p class="text-body-sm text-on-surface-subtle">Thiết kế mạch điện tử (PCB), lập trình nhúng Arduino/ESP32, hệ thống IoT, thiết kế cơ khí CAD và phát triển phần mềm/AI.</p>
+          </div>
+          <div class="p-gutter-md bg-surface-canvas border border-outline rounded flex flex-col gap-2">
+            <h3 class="font-title text-title-md text-on-surface">Năng lực Chế tạo &amp; Kiểm thử</h3>
+            <p class="text-body-sm text-on-surface-subtle">In 3D công nghiệp tạo vỏ thiết bị, lắp ráp hoàn thiện và kiểm soát chất lượng (QMS) trước khi bàn giao.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editable CMS Placeholders for Team, Facilities, Partners & Recruitment -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <div class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-2">
+          <h2 class="font-title text-title-md text-on-surface">Đội ngũ &amp; Cơ sở vật chất</h2>
+          <p class="text-body-sm text-on-surface-subtle">Phòng thí nghiệm điện tử, trạm in 3D tạo mẫu, thiết bị đo lường (Oscilloscope, đồng hồ vạn năng, trạm hàn chuyên dụng) phục vụ R&amp;D và kiểm thử.</p>
+          <p class="text-label-md text-on-surface-muted bg-surface-canvas border border-outline rounded px-3 py-2 mt-1">
+            [Nội dung chi tiết về nhân sự chủ chốt và hình ảnh cơ sở vật chất được quản trị và cập nhật xác thực qua CMS]
+          </p>
+        </div>
+        <div class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-2">
+          <h2 class="font-title text-title-md text-on-surface">Đối tác &amp; Tuyển dụng</h2>
+          <p class="text-body-sm text-on-surface-subtle">SMLab hợp tác cùng các trường học, trung tâm STEM và đơn vị nghiên cứu trên tinh thần minh bạch, đồng thời chào đón kỹ sư trẻ yêu thích công nghệ giáo dục.</p>
+          <p class="text-label-md text-on-surface-muted bg-surface-canvas border border-outline rounded px-3 py-2 mt-1">
+            [Danh sách đối tác xác thực và tin tuyển dụng được hiển thị khi được phê duyệt xuất bản trên CMS]
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-surface border-t border-outline py-8">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="text-body-sm text-on-surface-muted">© 2026 SM-LAB (smlabvn.com) · STEM · TECHNOLOGY · INNOVATION</p>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
