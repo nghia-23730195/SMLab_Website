@@ -5,10 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SmlabLogo } from "./SmlabLogo";
 import { useQuoteCart } from "./QuoteCartContext";
+import { useShopCart } from "./ShopCartContext";
 
 export function PublicHeader({links: NAV_LINKS}: {links: {label:string;href:string}[]}) {
   const pathname = usePathname();
   const { totalCount } = useQuoteCart();
+  const { count: cartCount } = useShopCart();
+  const cartLabel = `Giỏ hàng (${cartCount})`;
   const isInfo = (item: { href: string }) => ["/gioi-thieu", "/tai-nguyen", "/lien-he"].includes(item.href);
   const info = NAV_LINKS.filter(isInfo);
   const mainLinks = NAV_LINKS.filter(item => !isInfo(item));
@@ -80,7 +83,8 @@ export function PublicHeader({links: NAV_LINKS}: {links: {label:string;href:stri
           aria-label="SM-LAB Trang chủ"
         >
           <span className="hidden sm:block"><SmlabLogo height={36} /></span>
-          <span className="sm:hidden"><SmlabLogo height={26} /></span>
+          <span className="hidden min-[350px]:block sm:!hidden"><SmlabLogo height={26} /></span>
+          <span className="min-[350px]:hidden"><SmlabLogo compact height={36} /></span>
         </Link>
 
         <nav aria-label="Điều hướng chính" className="hidden xl:flex items-center gap-4 min-w-0">
@@ -131,10 +135,25 @@ export function PublicHeader({links: NAV_LINKS}: {links: {label:string;href:stri
           </Link>
 
           <Link
+            href="/gio-hang"
+            aria-label={cartLabel}
+            title={cartLabel}
+            className="relative inline-flex items-center justify-center gap-1 w-9 xl:w-auto xl:px-2 h-9 rounded bg-surface text-on-surface-subtle border border-outline hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change"
+          >
+            <span className="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+            <span className="hidden xl:inline font-label text-label-lg tabular-nums" aria-live="polite">{cartLabel}</span>
+            {cartCount > 0 && (
+              <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 xl:hidden inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary text-label-sm tabular-nums">
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
+            )}
+          </Link>
+
+          <Link
             href="/lien-he#danh-sach-bao-gia"
             aria-label={quoteLabel}
             title={quoteLabel}
-            className="relative inline-flex items-center justify-center gap-1 w-9 xl:w-auto xl:px-2 h-9 rounded bg-surface text-on-surface-subtle border border-outline hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change"
+            className={`relative ${totalCount > 0 ? "inline-flex" : "hidden xl:inline-flex"} items-center justify-center gap-1 w-9 xl:w-auto xl:px-2 h-9 rounded bg-surface text-on-surface-subtle border border-outline hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change`}
           >
             <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
               assignment

@@ -1,67 +1,71 @@
 export const defaults = {
   "blocks": {
     "hero": {
-      "title": "Phòng lab STEM, thiết bị thực hành và giải pháp chế tạo công nghệ trọn gói",
-      "description": "SM-LAB giúp trường phổ thông, đại học triển khai đồng bộ phòng học STEM kèm giáo trình, đồng thời hỗ trợ doanh nghiệp thiết kế mạch điện tử, thiết bị IoT và gia công in 3D theo yêu cầu thực tế."
+      "title": "Mô hình STEM, in 3D và linh kiện cho dự án của bạn",
+      "description": "SM-LAB làm mô hình STEM, in 3D theo file và bán linh kiện điện tử cho học sinh, giáo viên và người làm dự án. Cần ý tưởng hay hướng dẫn, kỹ sư SM-LAB tư vấn từ đầu đến khi mô hình chạy được."
     },
     "journeys": {
-      "title": "Chọn giải pháp theo nhu cầu",
-      "description": "Mỗi nhóm khách hàng được thiết kế sẵn gói giải pháp, hồ sơ dự án tham khảo và kênh tiếp nhận kỹ thuật riêng biệt."
+      "title": "Giải pháp cho trường học và doanh nghiệp",
+      "description": "Ngoài mô hình và linh kiện, SM-LAB vẫn nhận trang bị phòng Lab STEM, thiết bị IoT và thiết kế mạch theo dự án."
     },
     "products": {
-      "title": "Thiết bị và bộ kit tiêu biểu",
-      "description": "Hình minh họa các bộ KIT thực hành, thiết bị thí nghiệm và mô-đun công nghiệp do SM-LAB thiết kế, chế tạo."
+      "title": "Mô hình STEM và sản phẩm nổi bật",
+      "description": "Mô hình có file in 3D, bộ tự lắp và linh kiện đi kèm. Xem 3D, giá và đặt mua trực tiếp."
     },
     "workshop": {
-      "title": "Xưởng chế tạo, đội ngũ kỹ sư và hoạt động triển khai",
-      "description": "Trực tiếp thiết kế mạch điện tử, gia công vỏ cơ khí in 3D, đo kiểm xuất xưởng và đồng hành lắp đặt – tập huấn tại đơn vị."
+      "title": "Xưởng in 3D và lắp ráp của SM-LAB",
+      "description": "Máy in 3D, bàn hàn lắp ráp và kỹ sư điện tử trực tiếp in, lắp và chạy thử mô hình trước khi giao."
     },
     "projects": {
-      "title": "Ví dụ triển khai theo nhu cầu",
-      "description": "Các ví dụ minh họa cách lựa chọn thiết bị và giải pháp cho trường phổ thông, đại học và doanh nghiệp."
+      "title": "Ví dụ mô hình và dự án đã làm",
+      "description": "Một số mô hình, đề tài và dự án SM-LAB đã thực hiện cùng học sinh, giáo viên và đơn vị."
     },
     "contact": {
-      "title": "Bạn cần dự toán phòng lab STEM hoặc đặt thiết kế thiết bị cho đơn vị?",
-      "description": "Chỉ cần để lại họ tên và số điện thoại. Kỹ sư SM-LAB sẽ liên hệ trong 1 ngày làm việc để trao đổi nhu cầu và gửi báo giá phù hợp."
+      "title": "Cần tư vấn làm mô hình hoặc chọn linh kiện?",
+      "description": "Để lại họ tên và số điện thoại, hoặc đặt lịch 30 phút với kỹ sư SM-LAB để trao đổi đề tài, linh kiện và chi phí."
     }
   },
   "order": [
     "hero",
-    "journeys",
     "products",
     "workshop",
     "projects",
+    "journeys",
     "contact"
   ],
-  "eyebrow": "Dành cho trường học · trung tâm STEM · doanh nghiệp kỹ thuật",
-  "cta": "Nhận tư vấn & báo giá",
-  "href": "/lien-he",
+  "eyebrow": "Cho học sinh · giáo viên · maker",
+  "cta": "Xem mô hình STEM",
+  "href": "/san-pham",
   "image": "",
   "alt": "",
-  "note": "Liên hệ xác nhận trong 1 ngày làm việc · Báo giá theo cấu hình thực tế",
-  "tagline": "Nghiên cứu & Chế tạo Thiết bị STEM · IoT · In 3D",
+  "note": "Mua linh kiện có giá sẵn · Báo giá in 3D ngay khi tải file",
+  "tagline": "Mô hình STEM · In 3D · Linh kiện điện tử",
   "exploreTitle": "Khám phá",
   "supportTitle": "Chính sách và hỗ trợ",
   "menu": [
     {
-      "href": "/",
-      "label": "Trang chủ"
-    },
-    {
-      "href": "/gioi-thieu",
-      "label": "Giới thiệu"
-    },
-    {
       "href": "/san-pham",
-      "label": "Sản phẩm"
+      "label": "Mô hình STEM"
     },
     {
-      "href": "/dich-vu",
-      "label": "Dịch vụ"
+      "href": "/in-3d",
+      "label": "In 3D"
+    },
+    {
+      "href": "/tu-van-mo-hinh",
+      "label": "Tư vấn mô hình"
+    },
+    {
+      "href": "/linh-kien",
+      "label": "Linh kiện"
     },
     {
       "href": "/giai-phap",
       "label": "Giải pháp"
+    },
+    {
+      "href": "/gioi-thieu",
+      "label": "Giới thiệu"
     },
     {
       "href": "/tai-nguyen",
@@ -74,24 +78,28 @@ export const defaults = {
   ],
   "explore": [
     {
-      "href": "/gioi-thieu",
-      "label": "Giới thiệu và xưởng"
-    },
-    {
       "href": "/san-pham",
-      "label": "Danh mục thiết bị"
+      "label": "Mô hình STEM và bộ KIT"
     },
     {
-      "href": "/giai-phap",
-      "label": "Giải pháp và dự án"
-    },
-    {
-      "href": "/dich-vu",
-      "label": "Dịch vụ thiết kế và in 3D"
+      "href": "/linh-kien",
+      "label": "Linh kiện điện tử"
     },
     {
       "href": "/in-3d",
       "label": "Báo giá và tra cứu in 3D"
+    },
+    {
+      "href": "/tu-van-mo-hinh",
+      "label": "Tư vấn làm mô hình"
+    },
+    {
+      "href": "/giai-phap",
+      "label": "Giải pháp cho trường, doanh nghiệp"
+    },
+    {
+      "href": "/dich-vu",
+      "label": "Dịch vụ thiết kế"
     }
   ],
   "support": [

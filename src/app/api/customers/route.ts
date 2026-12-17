@@ -1,3 +1,4 @@
+import { canAccess, canWrite } from "@/lib/staff-guard";
 import {vietnamPhone} from "@/lib/vietnam-phone"
 import { NextResponse } from "next/server";
 import { prisma, serializeData } from "@/lib/prisma";
@@ -6,6 +7,7 @@ import { getSession } from "@/lib/auth";
 export async function GET() {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!await canAccess(session, "m03:read")) return NextResponse.json({ error: "Không có quyền truy cập." }, { status: 403 });
 
   const customers = await prisma.customer.findMany({
     include: {
@@ -19,6 +21,7 @@ export async function GET() {
 export async function POST(req: Request) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!await canWrite(session, "m03:write", req)) return NextResponse.json({ error: "Không có quyền truy cập." }, { status: 403 });
 
   const body = await req.json();
   const phone = vietnamPhone.safeParse(body?.contactPhone);

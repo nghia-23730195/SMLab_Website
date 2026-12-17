@@ -1408,7 +1408,7 @@ export default function ContactPage() {
                         {item.name}
                       </p>
                     </div>
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 max-md:[&>*]:min-h-11 max-md:[&>button]:min-w-11">
                       <button
                         type="button"
                         aria-label={`Giảm số lượng ${item.name}`}

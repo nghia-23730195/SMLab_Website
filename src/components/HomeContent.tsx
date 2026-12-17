@@ -1,47 +1,46 @@
+import { companyPhoto } from "@/lib/product-thumbnail";
+import { productThumbnail } from "@/lib/product-thumbnail";
 import { JsonLd } from "@/components/JsonLd";
 import { businessNodes } from "@/lib/structured-data";
 import React from "react";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { CATEGORY_LABELS } from "@/lib/format";
+import { CATEGORY_LABELS, formatVnd } from "@/lib/format";
+import { isPurchasable } from "@/lib/shop";
 import { getSiteSettings } from "@/lib/site-settings";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import type { SiteContent,BlockId } from "@/lib/site-content";
 import { CUSTOMER_JOURNEYS, groupInSentence, UNSURE_JOURNEY_CTA } from "@/lib/customer-journeys";
 
-const PRIORITY_CUSTOMERS = [
-  {
-    icon: "school",
-    segment: "Trường phổ thông và trung tâm STEM",
-    solve: "Cung cấp phòng Lab STEM đồng bộ, bộ KIT thực hành theo chương trình GDPT 2018 và tập huấn giáo viên.",
-  },
-  {
-    icon: "biotech",
-    segment: "Trường đại học và viện nghiên cứu",
-    solve: "Trang bị thiết bị thí nghiệm số, nền tảng IoT – Robotics mở và chế tạo nguyên mẫu phục vụ đề tài khoa học.",
-  },
-  {
-    icon: "factory",
-    segment: "Doanh nghiệp sản xuất và nhóm R&D",
-    solve: "Thiết kế mạch điện tử, thiết bị giám sát IoT công nghiệp và gia công in 3D linh kiện lấy nhanh.",
-  },
-];
 
 export default async function HomeContent({content, publicHome=false}:{content:SiteContent; publicHome?:boolean}) {
-  const [featuredProducts, publishedProductCount, caseStudies, settings] = await Promise.all([
+  const [shopCandidates, publishedProductCount, caseStudies, settings, componentCount, modelCount] = await Promise.all([
     prisma.product.findMany({
-      where: { status: "PUBLISHED", featured: true },
-      take: 4,
-      orderBy: { createdAt: "asc" },
+      where: { status: "PUBLISHED", category: { in: ["STEM_MODEL", "STEM_KIT", "COMPONENT"] } },
+      orderBy: [{ featured: "desc" }, { createdAt: "asc" }],
+      take: 24,
     }),
-    prisma.product.count({ where: { status: "PUBLISHED" } }),
+    prisma.product.count({ where: { status: "PUBLISHED", category: { not: "COMPONENT" } } }),
     prisma.cmsArticle.findMany({
       where: { status: "PUBLISHED", type: "CASE_STUDY" },
       take: 3,
       orderBy: { publishedAt: "desc" },
     }),
     getSiteSettings(),
+    prisma.product.count({ where: { status: "PUBLISHED", category: "COMPONENT" } }),
+    prisma.product.count({ where: { status: "PUBLISHED", category: "STEM_MODEL" } }),
   ]);
+  // 4 sản phẩm nổi bật: mô hình STEM trước, rồi bộ KIT, rồi linh kiện.
+  const rank: Record<string, number> = { STEM_MODEL: 0, STEM_KIT: 1, COMPONENT: 2 };
+  const featuredProducts = [...shopCandidates]
+    .sort((a, b) => Number(b.featured) - Number(a.featured) || rank[a.category] - rank[b.category])
+    .slice(0, 4);
+  const FOCUS = [
+    { href: "/san-pham", icon: "category", title: "Mô hình STEM", text: modelCount ? `${modelCount} mô hình có file in, bộ tự lắp, xem 3D trước khi mua.` : "Mô hình có file in, bộ tự lắp, xem 3D trước khi mua." },
+    { href: "/in-3d", icon: "view_in_ar", title: "In 3D theo file", text: "Tải STL, OBJ, STEP để có giá ngay; theo dõi tiến độ bằng mã." },
+    { href: "/tu-van-mo-hinh", icon: "support_agent", title: "Tư vấn mô hình", text: "Cùng kỹ sư chọn đề tài, thiết kế, linh kiện cho đồ án, KHKT." },
+    { href: "/linh-kien", icon: "memory", title: "Linh kiện điện tử", text: componentCount ? `${componentCount} mã linh kiện có giá và tồn kho, đặt mua ngay.` : "Vi điều khiển, cảm biến, động cơ… có giá, đặt mua ngay." },
+  ];
 
   const sections = {
     hero: (      <section className="bg-surface border-b border-outline">
@@ -64,6 +63,15 @@ export default async function HomeContent({content, publicHome=false}:{content:S
               {content.cta}
                 <span aria-hidden="true" className="material-symbols-outlined text-title-lg">arrow_forward</span>
               </Link>
+              <Link
+                href="/linh-kien"
+                className="inline-flex items-center justify-center gap-2 px-gutter-lg py-3.5 rounded border border-primary text-primary hover:bg-primary-container transition-colors font-label text-label-lg font-semibold w-fit"
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-title-lg">memory</span>
+                Mua linh kiện
+              </Link>
+            </div>
+            <div>
               <span className="text-body-sm text-on-surface-muted">
               {content.note}
               </span>
@@ -71,49 +79,19 @@ export default async function HomeContent({content, publicHome=false}:{content:S
           </div>
 
           <div className="lg:col-span-6">
-            {content.image ? <img src={content.image} alt={content.alt} className="w-full rounded-lg object-cover aspect-[4/3]" /> : (            <div className="lg:rounded-lg lg:border lg:border-outline lg:bg-surface-canvas lg:p-6 flex flex-col gap-4">
-              <div className="hidden lg:flex items-center justify-between border-b border-outline pb-3.5">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-success" />
-                  <span className="font-label text-label-md font-semibold text-on-surface">
-                    NHÓM KHÁCH HÀNG ƯU TIÊN
+            {content.image ? <img src={content.image} alt={content.alt} className="w-full rounded-lg object-cover aspect-[4/3]" /> : (
+            <nav aria-label="Bốn nhóm dịch vụ chính" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {FOCUS.map((f) => (
+                <Link key={f.href} href={f.href} className="group flex flex-col gap-2 rounded-lg border border-outline bg-surface-canvas p-4 hover:border-primary hover:bg-primary-container/30 transition-colors">
+                  <span className="flex items-center justify-between">
+                    <span aria-hidden="true" className="material-symbols-outlined text-headline-sm text-primary">{f.icon}</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-title-md text-on-surface-muted group-hover:text-primary">arrow_forward</span>
                   </span>
-                </div>
-                <span className="px-2.5 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">
-                  BẢO HÀNH THEO BÁO GIÁ
-                </span>
-              </div>
-
-              <div className="hidden lg:flex flex-col gap-3">
-                {PRIORITY_CUSTOMERS.map((c) => (
-                  <div
-                    key={c.segment}
-                    className="bg-surface border border-outline rounded-md p-3.5 flex items-start gap-3"
-                  >
-                    <span aria-hidden="true" className="material-symbols-outlined text-primary text-headline-sm shrink-0 mt-0.5">
-                      {c.icon}
-                    </span>
-                    <div>
-                      <h2 className="font-title text-title-sm text-on-surface">{c.segment}</h2>
-                      <p className="text-body-sm text-on-surface-subtle mt-0.5">{c.solve}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div data-home-stats className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
-                {[
-                  [publishedProductCount + " dòng", "Thiết bị và gói sản phẩm"],
-                  ["5V–12V", "Điện áp thấp"],
-                  ["12–24 tháng", "Bảo hành tham khảo"],
-                ].map(([value, label]) => (
-                  <div key={label} className="flex sm:flex-col items-center justify-between sm:justify-center gap-2 bg-surface border border-outline rounded-md p-3 text-right sm:text-center">
-                    <p className="font-headline text-title-md sm:text-title-lg text-primary tabular-nums whitespace-nowrap">{value}</p>
-                    <span className="text-label-sm text-on-surface-muted">{label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>)}
+                  <span className="font-title text-title-md text-on-surface">{f.title}</span>
+                  <span className="text-body-sm text-on-surface-subtle">{f.text}</span>
+                </Link>
+              ))}
+            </nav>)}
           </div>
         </div>
       </section>),
@@ -257,7 +235,7 @@ export default async function HomeContent({content, publicHome=false}:{content:S
               href="/san-pham"
               className="inline-flex items-center gap-1.5 text-primary font-label text-label-lg hover:underline"
             >
-              Xem toàn bộ {publishedProductCount} thiết bị
+              Xem toàn bộ {publishedProductCount} sản phẩm
               <span aria-hidden="true" className="material-symbols-outlined text-title-md">arrow_forward</span>
             </Link>
           </div>
@@ -273,7 +251,7 @@ export default async function HomeContent({content, publicHome=false}:{content:S
                   <div className="aspect-[4/3] bg-surface-subtle border-b border-outline overflow-hidden relative">
                     {p.imageUrl ? (
                       <img
-                        src={p.imageUrl}
+                        src={productThumbnail(p.imageUrl)}
                         alt={p.name}
                         className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter"
                         loading="lazy"
@@ -303,7 +281,7 @@ export default async function HomeContent({content, publicHome=false}:{content:S
                 </div>
 
                 <div className="px-gutter-md py-3 border-t border-outline bg-surface-canvas flex items-center justify-between text-label-md text-primary font-medium">
-                  <span>Xem thông số kỹ thuật</span>
+                  <span>{isPurchasable(p) ? <strong className="font-headline text-title-sm tabular-nums">{formatVnd(p.priceVnd)}</strong> : "Xem thông số, báo giá"}</span>
                   <span aria-hidden="true" className="material-symbols-outlined text-title-md">arrow_forward</span>
                 </div>
               </Link>
@@ -339,7 +317,7 @@ export default async function HomeContent({content, publicHome=false}:{content:S
           <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
             <figure className="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col">
               <img
-                src={settings.workshopPhotoUrl}
+                src={companyPhoto(settings.workshopPhotoUrl)}
                 alt="Xưởng điện tử và khu tạo mẫu In 3D tại SM-LAB"
                 className="aspect-[16/10] w-full object-cover border-b border-outline"
                 loading="lazy"
@@ -356,7 +334,7 @@ export default async function HomeContent({content, publicHome=false}:{content:S
 
             <figure className="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col">
               <img
-                src={settings.teamPhotoUrl}
+                src={companyPhoto(settings.teamPhotoUrl)}
                 alt="Đội ngũ kỹ sư phần cứng và hệ thống nhúng SM-LAB"
                 className="aspect-[16/10] w-full object-cover border-b border-outline"
                 loading="lazy"
@@ -373,7 +351,7 @@ export default async function HomeContent({content, publicHome=false}:{content:S
 
             <figure className="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col">
               <img
-                src={settings.deploymentPhotoUrl}
+                src={companyPhoto(settings.deploymentPhotoUrl)}
                 alt="Hoạt động lắp đặt phòng thực hành STEM và tập huấn giáo viên"
                 className="aspect-[16/10] w-full object-cover border-b border-outline"
                 loading="lazy"
@@ -492,12 +470,20 @@ export default async function HomeContent({content, publicHome=false}:{content:S
                 <strong>{settings.email}</strong> · {settings.workingHours}
               </p>
             </div>
-            <Link
-              href="/lien-he"
-              className="px-6 py-3.5 rounded bg-surface text-primary font-label text-label-lg font-semibold hover:bg-primary-container transition-colors whitespace-nowrap"
-            >
-              Nhận tư vấn &amp; báo giá
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/dat-lich"
+                className="px-6 py-3.5 rounded bg-surface text-primary font-label text-label-lg font-semibold hover:bg-primary-container transition-colors whitespace-nowrap"
+              >
+                Đặt lịch tư vấn
+              </Link>
+              <Link
+                href="/lien-he"
+                className="px-6 py-3.5 rounded border border-on-primary text-on-primary font-label text-label-lg font-semibold hover:bg-primary-deep transition-colors whitespace-nowrap"
+              >
+                Gửi yêu cầu
+              </Link>
+            </div>
           </div>
         </div>
       </section>),

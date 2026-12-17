@@ -6,6 +6,15 @@ import Link from "next/link";
 import { StatusBadge } from "@/components/StatusBadge";
 import { formatVndCompact } from "@/lib/format";
 
+const CUSTOMER_TYPE_LABELS: Record<string, string> = {
+  SCHOOL: "Trường phổ thông",
+  UNIVERSITY: "Đại học / Cao đẳng",
+  STEM_CENTER: "Trung tâm STEM",
+  ENTERPRISE: "Doanh nghiệp",
+  RESEARCH: "Viện nghiên cứu",
+  RETAIL: "Khách lẻ",
+};
+
 interface CustomerRow {
   id: string;
   code: string;
@@ -92,6 +101,7 @@ export function CrmClient({ initialCustomers }: { initialCustomers: CustomerRow[
             <option value="UNIVERSITY">Đại học / Cao đẳng</option>
             <option value="STEM_CENTER">Trung tâm STEM</option>
             <option value="ENTERPRISE">Doanh nghiệp</option>
+            <option value="RETAIL">Khách lẻ (học sinh, maker…)</option>
           </select>
           <input
             required
@@ -155,7 +165,7 @@ export function CrmClient({ initialCustomers }: { initialCustomers: CustomerRow[
                   <td className="px-4 py-3">
                     <div className="font-medium text-on-surface">{c.name}</div>
                     <div className="text-label-sm text-on-surface-muted">
-                      {c.type} · {c.city}
+                      {CUSTOMER_TYPE_LABELS[c.type] || c.type} · {c.city}
                     </div>
                   </td>
                   <td className="px-4 py-3">

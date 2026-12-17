@@ -1,3 +1,4 @@
+import { productThumbnail } from "@/lib/product-thumbnail";
 import { JsonLd } from "@/components/JsonLd";
 import { productNodes } from "@/lib/structured-data";
 import {catalog} from "@/lib/showroom"
@@ -11,6 +12,9 @@ import { prisma } from "@/lib/prisma";
 import { CATEGORY_LABELS } from "@/lib/format";
 import { getSiteSettings } from "@/lib/site-settings";
 import { AddToQuoteButton } from "@/components/AddToQuoteButton";
+import { AddToCartButton } from "@/components/AddToCartButton";
+import { isPurchasable, stockState, STOCK_LABELS, COMPONENT_GROUP_LABELS } from "@/lib/shop";
+import { formatVnd } from "@/lib/format";
 import { StemConsultation } from "@/components/StemConsultation";
 import { FavoriteButton } from "@/components/PortalActions";
 import { account,favorites } from "@/lib/portal";
@@ -160,8 +164,8 @@ export default async function ProductDetailPage({
 
         <div className="lg:col-span-6 flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Link href={"/san-pham?category="+encodeURIComponent(product.category)} className="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-label-sm hover:underline">
-              {CATEGORY_LABELS[product.category] || product.category}
+            <Link href={product.category === "COMPONENT" ? "/linh-kien" + (product.subcategory ? "?nhom=" + product.subcategory : "") : "/san-pham?category="+encodeURIComponent(product.category)} className="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-label-sm hover:underline">
+              {product.category === "COMPONENT" && product.subcategory ? COMPONENT_GROUP_LABELS[product.subcategory] || CATEGORY_LABELS.COMPONENT : CATEGORY_LABELS[product.category] || product.category}
             </Link>
             <span className="font-mono text-mono-sm text-on-surface-muted">
               Mã SP: {product.sku} · Đơn vị tính: {product.unit}
@@ -202,17 +206,35 @@ export default async function ProductDetailPage({
             </div>
           </div>
 
+          {isPurchasable(product) && (() => {
+            const stock = stockState(product.stockQty, product.minStockQty);
+            return (
+              <div className="flex flex-col gap-3 rounded-lg border border-primary/30 bg-primary-container/20 p-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-headline text-headline-sm text-primary tabular-nums">
+                    {formatVnd(product.priceVnd)} <span className="text-label-md font-normal text-on-surface-muted">/ {product.unit.toLowerCase()}</span>
+                  </p>
+                  <span className="text-body-sm font-semibold text-on-surface">
+                    {STOCK_LABELS[stock]}{stock !== "OUT" && product.stockQty <= 50 ? ` · còn ${product.stockQty}` : ""}
+                  </span>
+                </div>
+                <AddToCartButton outOfStock={stock === "OUT"} product={{ sku: product.sku, name: product.name, unit: product.unit, priceVnd: product.priceVnd, imageUrl: product.imageUrl, slug: product.slug }} />
+                <p className="text-label-md text-on-surface-muted">Nhận tại xưởng hoặc giao tận nơi · COD hoặc chuyển khoản · Mua cho cả lớp, ghi chú khi đặt để được giá riêng.</p>
+              </div>
+            );
+          })()}
+
           <div className="pt-2 border-t border-outline">
             {product.category === "STEM_MODEL" && <StemConsultation model={product.name + " (" + product.sku + ")"}/>}
-            <AddToQuoteButton
+            {!isPurchasable(product) && <AddToQuoteButton
               sku={product.sku}
               name={product.name}
               category={product.category}
               unit={product.unit}
-            />
-            <p className="text-label-md text-on-surface-muted mt-2.5">
+            />}
+            {!isPurchasable(product) && <p className="text-label-md text-on-surface-muted mt-2.5">
               SM-LAB lập báo giá theo số lượng thực tế, tùy chọn phụ kiện đi kèm và nhu cầu lắp đặt – tập huấn tận nơi.
-            </p>
+            </p>}
           </div>
         </div>
       </section>
@@ -589,7 +611,7 @@ export default async function ProductDetailPage({
               >
                 <div className="aspect-[4/3] bg-surface-subtle border-b border-outline overflow-hidden">
                   {rp.imageUrl && (
-                    <img src={rp.imageUrl} alt={rp.name} className="w-full h-full object-cover" loading="lazy" />
+                    <img src={productThumbnail(rp.imageUrl)} alt={rp.name} className="w-full h-full object-cover" loading="lazy" />
                   )}
                 </div>
                 <div className="p-4 flex flex-col gap-1.5">

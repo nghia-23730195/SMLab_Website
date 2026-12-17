@@ -1,3 +1,4 @@
+import { requireModule } from "@/lib/require-module";
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,6 +16,7 @@ export default async function Customer360Page({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireModule("m03:read");
   const { id } = await params;
   const customer = await prisma.customer.findUnique({
     where: { id },

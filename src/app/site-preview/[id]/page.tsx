@@ -5,6 +5,7 @@ import HomeContent from "@/components/HomeContent"
 import {PublicFooter} from "@/components/PublicFooter"
 import {PublicHeader} from "@/components/PublicHeader"
 import {QuoteCartProvider} from "@/components/QuoteCartContext"
+import {ShopCartProvider} from "@/components/ShopCartContext"
 import {getSiteSettings} from "@/lib/site-settings"
 export const metadata={robots:{index:false,follow:false}}
 export default async function Preview({params}:{params:Promise<{id:string}>}){
@@ -14,5 +15,5 @@ export default async function Preview({params}:{params:Promise<{id:string}>}){
  const [row]=await prisma.$queryRaw<Revision[]>`SELECT content FROM SiteRevision WHERE id=${id}`
  if(!row)notFound()
  const content=JSON.parse(row.content)
- return <QuoteCartProvider><PublicHeader links={content.menu}/><main><HomeContent content={content}/></main><PublicFooter contact={await getSiteSettings()} content={content}/></QuoteCartProvider>
+ return <QuoteCartProvider><ShopCartProvider><PublicHeader links={content.menu}/><main><HomeContent content={content}/></main><PublicFooter contact={await getSiteSettings()} content={content}/></ShopCartProvider></QuoteCartProvider>
 }

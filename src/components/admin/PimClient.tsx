@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { StatusBadge } from "@/components/StatusBadge";
 import { CATEGORY_LABELS, formatVnd } from "@/lib/format";
 import { normalizeSearch } from "@/lib/search";
+import { COMPONENT_GROUPS, isShopCategory } from "@/lib/shop";
 
 interface ProductRow {
   id: string;
@@ -14,6 +15,7 @@ interface ProductRow {
   summary: string;
   description: string;
   category: string;
+  subcategory?: string | null;
   priceVnd: number;
   costVnd: number;
   unit: string;
@@ -21,12 +23,14 @@ interface ProductRow {
   imageUrl?: string | null;
   videoUrl?: string | null;
   galleryJson?: string;
+  fulfillmentJson?: string;
   stockQty: number;
   minStockQty: number;
   featured: boolean;
 }
 
-export function PimClient({ initialProducts }: { initialProducts: ProductRow[] }) {
+type InventoryOption = { sku: string; name: string; unit: string; quantity: number; unitCostVnd: number };
+export function PimClient({ initialProducts, inventory }: { initialProducts: ProductRow[]; inventory: InventoryOption[] }) {
   const [products, setProducts] = useState(initialProducts);
   const [query, search] = useState("");
   const [group, filter] = useState("");
@@ -38,6 +42,8 @@ export function PimClient({ initialProducts }: { initialProducts: ProductRow[] }
   const visible = products.filter(p => (!group || p.category===group) && (!state || p.status===state)
     && normalizeSearch([p.sku,p.name,CATEGORY_LABELS[p.category],p.summary].join(" ")).includes(normalizeSearch(query.trim())));
   const field = "w-full min-w-0 rounded border border-outline-strong bg-surface p-2 text-body-sm";
+  let terms: Record<string,unknown> = {};
+  try { terms = JSON.parse(editing?.fulfillmentJson || "{}") ?? {}; } catch { /* server checks invalid JSON */ }
   function clearFilters(){ search(""); filter(""); select(""); }
   async function save(e: React.FormEvent<HTMLFormElement>){
     e.preventDefault();
@@ -45,7 +51,11 @@ export function PimClient({ initialProducts }: { initialProducts: ProductRow[] }
     const form=new FormData(e.currentTarget);
     const changes:Record<string,unknown>={id:editing.id};
     for(const [key,value] of form.entries()){
-      const old=editing[key as keyof ProductRow];
+      if(key==="leadTime" || key==="warrantyScope"){
+        if(value!==(terms[key]??"")) changes[key]=value;
+        continue;
+      }
+      const old=key==="subcategory"?(editing.subcategory||""):editing[key as keyof ProductRow];
       const next=typeof old==="number"?Number(value):value;
       if(next!==old)changes[key]=next;
     }
@@ -62,10 +72,12 @@ export function PimClient({ initialProducts }: { initialProducts: ProductRow[] }
     } catch {report("Không thể lưu. Vui lòng kiểm tra kết nối.");}
     finally {wait(false);}
   }
+  const [stock,setStock] = useState("0");
   const [showForm, setShowForm] = useState(false);
   const [sku, setSku] = useState("");
   const [name, setName] = useState("");
   const [category, setCategory] = useState("STEM_KIT");
+  const [subcategory, setSubcategory] = useState("");
   const [priceVnd, setPriceVnd] = useState("3500000");
   const [costVnd, setCostVnd] = useState("1900000");
   const [summary, setSummary] = useState("");
@@ -131,6 +143,9 @@ export function PimClient({ initialProducts }: { initialProducts: ProductRow[] }
         sku,
         name,
         category,
+        subcategory: category === "COMPONENT" ? subcategory || null : null,
+        unit: category === "COMPONENT" ? inventory.find(item=>item.sku===sku)?.unit || "Cái" : undefined,
+        stockQty: category === "COMPONENT" ? Number(stock) : 0,
         priceVnd: Number(priceVnd),
         costVnd: Number(costVnd),
         summary,
@@ -147,6 +162,9 @@ export function PimClient({ initialProducts }: { initialProducts: ProductRow[] }
       setName("");
       setSummary("");
       setImageUrl("");
+      setStock("0"); setPriceVnd(""); setCostVnd(""); setSubcategory("");
+    } else {
+      setUploadNotice((await res.json().catch(()=>null))?.error || "Không thể tạo bản nháp. Hãy kiểm tra lại mã SKU.");
     }
   };
 
@@ -233,12 +251,18 @@ export function PimClient({ initialProducts }: { initialProducts: ProductRow[] }
             <label>Danh mục<select name="category" className={field} defaultValue={editing.category}>
               {Object.entries(CATEGORY_LABELS).map(([k,v])=><option key={k} value={k}>{v}</option>)}
             </select></label>
+            <label>Nhóm linh kiện<select name="subcategory" className={field} defaultValue={editing.subcategory||""}>
+              <option value="">— Không áp dụng —</option>
+              {COMPONENT_GROUPS.map(g=><option key={g.key} value={g.key}>{g.label}</option>)}
+            </select></label>
             <label>Trạng thái<select name="status" className={field} defaultValue={editing.status}>
               {Object.entries(states).slice(1).map(([k,v])=><option key={k} value={k}>{v}</option>)}
             </select></label>
             <label className="sm:col-span-2">Tóm tắt<textarea name="summary" required className={field} defaultValue={editing.summary}/></label>
             <label className="sm:col-span-2">Mô tả chi tiết<textarea rows={4} name="description" className={field} defaultValue={editing.description}/></label>
-            {Object.entries({priceVnd:"Giá nội bộ (đ)",costVnd:"Giá vốn (đ)",stockQty:"Tồn kho",minStockQty:"Ngưỡng tồn tối thiểu"}).map(([k,v])=>
+            {Object.entries({leadTime:"Thời gian giao hàng",warrantyScope:"Phạm vi bảo hành"}).map(([key,label])=>
+              <label key={key}>{label}<input className={field} name={key} maxLength={1000} defaultValue={String(terms[key]??"")}/></label>)}
+            {Object.entries({priceVnd:isShopCategory(editing.category)?"Giá bán công khai (đ)":"Giá nội bộ (đ)",costVnd:"Giá vốn (đ)",stockQty:"Tồn kho",minStockQty:"Ngưỡng tồn tối thiểu"}).map(([k,v])=>
               <label key={k}>{v}<input name={k} required type="number" min="0" max="2147483647" className={field} defaultValue={String(editing[k as keyof ProductRow])}/></label>)}
             <label>Đơn vị tính<input required name="unit" className={field} defaultValue={editing.unit}/></label>
             <label className="self-center"><input type="checkbox" name="featured" value={String(editing.featured)} defaultChecked={editing.featured}/> Sản phẩm nổi bật</label>
@@ -268,12 +292,37 @@ export function PimClient({ initialProducts }: { initialProducts: ProductRow[] }
 
       {showForm && (
         <form onSubmit={handleCreate} className="bg-surface border border-outline rounded-md p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <label className="sm:col-span-3 text-body-sm">
+            Tạo bản nháp từ kho linh kiện
+            <select value={inventory.some(i=>i.sku===sku) ? sku : ""} className="block mt-2 w-full rounded border border-outline-strong min-h-11"
+              onChange={event=>{
+                const item=inventory.find(i=>i.sku===event.target.value);
+                if(!item)return;
+                setCategory("COMPONENT"); setSubcategory(""); setSku(item.sku); setName(item.name);
+                setPriceVnd(""); setCostVnd(String(item.unitCostVnd)); setStock("0"); setImageUrl(""); setSummary("");
+              }}>
+              <option value="" disabled>Chọn mã chưa có trong danh mục sản phẩm</option>
+              {inventory.filter(i=>!products.some(p=>p.sku===i.sku)).map(i=>
+                <option key={i.sku} value={i.sku}>{i.sku} · {i.name} · Kho có {i.quantity} {i.unit}</option>
+              )}
+            </select>
+            Kiểm tra giá vốn, nhập giá bán và số lượng dành cho website. Kho và website chưa tự đồng bộ tồn kho.
+          </label>
           <input required placeholder="Mã SKU (vd: SML-KIT-09) *" value={sku} onChange={(e) => setSku(e.target.value)} className="rounded border border-outline-strong px-3 py-2 text-body-sm font-mono" />
           <input required placeholder="Tên sản phẩm *" value={name} onChange={(e) => setName(e.target.value)} className="rounded border border-outline-strong px-3 py-2 text-body-sm" />
-          <select value={category} onChange={(e) => setCategory(e.target.value)} className="rounded border border-outline-strong px-3 py-2 text-body-sm">
+          <select value={category} onChange={(e) => {setCategory(e.target.value);setPriceVnd("");setCostVnd("");setStock("0");setSubcategory("")}} className="rounded border border-outline-strong px-3 py-2 text-body-sm">
             {Object.entries(CATEGORY_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
-          <input required type="number" placeholder="Giá niêm yết nội bộ (VND)" value={priceVnd} onChange={(e) => setPriceVnd(e.target.value)} className="rounded border border-outline-strong px-3 py-2 text-body-sm font-mono" />
+          {category === "COMPONENT" && (
+            <select aria-label="Nhóm linh kiện" value={subcategory} onChange={(e) => setSubcategory(e.target.value)} className="rounded border border-outline-strong px-3 py-2 text-body-sm">
+              <option value="">Chọn nhóm linh kiện…</option>
+              {COMPONENT_GROUPS.map((g) => <option key={g.key} value={g.key}>{g.label}</option>)}
+            </select>
+          )}
+          {category==="COMPONENT" && <label>Số lượng dành cho website
+            <input className="block rounded border border-outline-strong w-full px-3 py-2" required type="number" min="0" max={inventory.find(i=>i.sku===sku)?.quantity} value={stock} onChange={e=>setStock(e.target.value)}/>
+          </label>}
+          <input required type="number" min={category==="COMPONENT"?1:0} aria-label={isShopCategory(category) ? "Giá bán công khai (VND)" : "Giá niêm yết nội bộ (VND)"} placeholder={isShopCategory(category) ? "Giá bán công khai (VND)" : "Giá niêm yết nội bộ (VND)"} value={priceVnd} onChange={(e) => setPriceVnd(e.target.value)} className="rounded border border-outline-strong px-3 py-2 text-body-sm font-mono" />
           <input required type="number" placeholder="Giá vốn ước tính (VND)" value={costVnd} onChange={(e) => setCostVnd(e.target.value)} className="rounded border border-outline-strong px-3 py-2 text-body-sm font-mono" />
           <label className="flex items-center gap-2 rounded border border-outline-strong px-3 py-1.5 text-body-sm cursor-pointer bg-surface-canvas hover:bg-surface-subtle">
             <span aria-hidden="true" className="material-symbols-outlined text-primary text-title-md">upload</span>

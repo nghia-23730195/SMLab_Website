@@ -1,3 +1,4 @@
+import { companyPhoto } from "@/lib/product-thumbnail";
 import { pageMetadata } from "@/lib/seo";
 import { StemConsultation } from "@/components/StemConsultation";
 import React from "react";
@@ -216,7 +217,7 @@ export default async function ServicesPage() {
         </div>
         <div className="lg:col-span-5">
           <img
-            src={settings.workshopPhotoUrl}
+            src={companyPhoto(settings.workshopPhotoUrl)} fetchPriority="high"
             alt="Xưởng kỹ thuật điện tử và gia công In 3D tại SM-LAB"
             className="w-full aspect-[16/10] object-cover rounded-md border border-outline"
           />

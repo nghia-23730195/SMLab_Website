@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { openClean } from "./helpers";
 
-const PAGES = ["/", "/san-pham", "/giai-phap", "/dich-vu", "/in-3d", "/gioi-thieu", "/lien-he", "/tai-nguyen", "/bao-hanh", "/chinh-sach-du-lieu", "/showroom", "/tro-ly-stem", "/dat-lich"];
+const PAGES = ["/", "/san-pham", "/linh-kien", "/tu-van-mo-hinh", "/giai-phap", "/dich-vu", "/in-3d", "/gioi-thieu", "/lien-he", "/tai-nguyen", "/bao-hanh", "/chinh-sach-du-lieu", "/showroom", "/tro-ly-stem", "/dat-lich"];
 
 test.describe("Các trang công khai", () => {
   for (const path of PAGES) {

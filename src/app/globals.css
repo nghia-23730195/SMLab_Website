@@ -44,7 +44,7 @@
 
 /* The label is the touch target for native checkboxes and radio buttons. */
 @media (max-width: 767.98px) {
-  #main-content :is(select, button[aria-pressed], [role="radio"], [role="tab"], [role="option"], input[type="range"]) {
+  #main-content :is(select, button[aria-pressed], [role="radio"], [role="tab"], [role="option"], input[type="range"], input[type="date"], input[type="number"]) {
     min-height: 44px;
   }
 

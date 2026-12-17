@@ -1,3 +1,5 @@
+import { canWrite } from "@/lib/staff-guard";
+import { operationPermission } from "@/lib/staff-access";
 import {registrationSchema} from "@/lib/company-registration"
 import {saveRegistration} from "@/lib/registration-store"
 import {vietnamPhone} from "@/lib/vietnam-phone"
@@ -25,8 +27,12 @@ export async function POST(req: Request) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const body = await req.json();
+  const body = await req.json().catch(() => null);
+  if (!body?.resource || !body.data) return NextResponse.json({error:"Thiếu dữ liệu."}, {status:400});
   const { resource, action, data } = body;
+  if (!await canWrite(session, operationPermission.get(resource), req)) {
+    return NextResponse.json({error:"Không có quyền cập nhật mục này."}, {status:403});
+  }
 
   try {
     if (resource === "registration" && action === "update") {
@@ -40,10 +46,12 @@ export async function POST(req: Request) {
       return NextResponse.json({ok:true});
     }
     if (resource === "inventory" && action === "adjust") {
-      const updated = await prisma.inventoryItem.update({
-        where: { id: data.id },
-        data: { quantity: Math.max(0, Number(data.quantity)) },
-      });
+      if(!Number.isInteger(data.expected)||!Number.isInteger(data.quantity)||data.quantity<0||data.quantity>2147483647)
+        return NextResponse.json({error:"Kiểm tra số lượng."},{status:400});
+      const updated=await prisma.inventoryItem.update({
+        where:{id:data.id,quantity:data.expected},data:{quantity:data.quantity}
+      }).catch((e:{code?:string})=>{if(e.code==="P2025")return null;throw e});
+      if(!updated)return NextResponse.json({error:"Tồn kho đã thay đổi. Tải lại trang."},{status:409});
       await prisma.auditLog.create({
         data: {
           userId: session.id,
@@ -58,37 +66,11 @@ export async function POST(req: Request) {
       return NextResponse.json(serializeData(updated));
     }
 
-    if (resource === "printJob" && action === "create") {
-      const count = await prisma.printJob.count();
-      const created = await prisma.printJob.create({
-        data: {
-          code: `3D-2026-${String(205 + count).padStart(3, "0")}`,
-          printerName: data.printerName || "PRINTER-01 (Bambu X1E)",
-          printerModel: data.printerModel || "Bambu Lab X1E",
-          material: data.material || "PETG",
-          partName: data.partName,
-          status: "QUEUED",
-          progressPct: 0,
-          estMinutes: Number(data.estMinutes || 120),
-          gramsUsed: Number(data.gramsUsed || 90),
-          operatorName: session.name,
-        },
-      });
-      return NextResponse.json(serializeData(created), { status: 201 });
-    }
-
-    if (resource === "printJob" && action === "status") {
-      const updated = await prisma.printJob.update({
-        where: { id: data.id },
-        data: {
-          status: data.status,
-          progressPct: data.status === "COMPLETED" ? 100 : data.status === "PRINTING" ? 50 : 0,
-        },
-      });
-      return NextResponse.json(serializeData(updated));
-    }
+    if (resource === "printJob") return NextResponse.json({error:"Vui lòng cập nhật qua xưởng in 3D."},{status:409});
 
     if (resource === "quotation" && action === "status") {
+      const quote=await prisma.quotation.findUnique({where:{id:data.id}});
+      if(quote?.code.startsWith("BG-LD-"))return NextResponse.json({error:"Dùng bảng bán hàng để xử lý báo giá này."},{status:409});
       const updated = await prisma.quotation.update({
         where: { id: data.id },
         data: { status: data.status },

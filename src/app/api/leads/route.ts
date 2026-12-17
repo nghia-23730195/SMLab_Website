@@ -1,3 +1,5 @@
+import { allocateNextLeadCode } from "@/lib/lead-code";
+import { canAccess, canWrite } from "@/lib/staff-guard";
 import {vietnamPhone} from "@/lib/vietnam-phone"
 import {absoluteUrl,emailLayout,escapeHtml,sendEmail,staffRecipients} from "@/lib/outbound"
 import {guardForm,claim,fingerprint,alreadySubmitted,duplicate,clean} from "@/lib/form-guard"
@@ -96,47 +98,6 @@ function isRetryableDbError(err: unknown): boolean {
   return msg.includes("SQLITE_BUSY") || msg.includes("database is locked") || msg.includes("Unique constraint");
 }
 
-async function allocateNextLeadCode(): Promise<string> {
-  const year = new Date().getFullYear();
-  const seqKey = `LEAD_${year}`;
-  const prefix = `LD-${year}-`;
-  const likePattern = `${prefix}%`;
-  const substrStart = prefix.length + 1;
-
-  const rows = await prisma.$queryRaw<{ value: number | bigint }[]>`
-    INSERT INTO Sequence ("key", "value")
-    VALUES (
-      ${seqKey},
-      COALESCE(
-        (
-          SELECT MAX(CAST(SUBSTR(code, ${substrStart}) AS INTEGER))
-          FROM Lead
-          WHERE code LIKE ${likePattern}
-            AND SUBSTR(code, ${substrStart}) GLOB '[0-9]*'
-        ),
-        0
-      ) + 1
-    )
-    ON CONFLICT("key") DO UPDATE SET
-      value = MAX(
-        Sequence.value,
-        COALESCE(
-          (
-            SELECT MAX(CAST(SUBSTR(code, ${substrStart}) AS INTEGER))
-            FROM Lead
-            WHERE code LIKE ${likePattern}
-              AND SUBSTR(code, ${substrStart}) GLOB '[0-9]*'
-          ),
-          0
-        )
-      ) + 1
-    RETURNING value;
-  `;
-
-  const nextNum = Number(rows[0]?.value ?? Date.now());
-  return `${prefix}${String(nextNum).padStart(3, "0")}`;
-}
-
 function buildSourceDetail(input: {
   utmSource?: string;
   utmMedium?: string;
@@ -165,6 +126,7 @@ function buildSourceDetail(input: {
 export async function GET() {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!await canAccess(session, "m04:read")) return NextResponse.json({ error: "Không có quyền truy cập." }, { status: 403 });
 
   await sweepOverdueLeadReminders();
 
@@ -541,6 +503,7 @@ export async function POST(req: Request) {
 export async function PATCH(req: Request) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!await canWrite(session, "m04:write", req)) return NextResponse.json({ error: "Không có quyền truy cập." }, { status: 403 });
 
   const body = await req.json();
   const parsed = z
@@ -575,6 +538,11 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Không tìm thấy yêu cầu." }, { status: 404 });
   }
 
+  if(status && status!==existing.status && await prisma.salesOrder.findUnique({where:{code:"DH-"+existing.code}}))
+    return NextResponse.json({error:"Đơn đã chốt. Mở bảng bán hàng để xử lý."},{status:409});
+  if(status && status!==existing.status && (status==="WON" || status==="QUOTED") &&
+    await prisma.quotation.findFirst({where:{code:{startsWith:"BG-"+existing.code+"-V"}}}))
+    return NextResponse.json({error:"Hãy xác nhận gửi báo giá hoặc chốt đơn trong bảng bán hàng."},{status:409});
   const targetStatus = status || existing.status;
 
   if (status === "LOST") {
@@ -641,6 +609,7 @@ export async function PATCH(req: Request) {
 
   // Notify new assignee when ownership is transferred
   if (assignedToId && assignedToId !== existing.assignedToId && newAssignee) {
+    await prisma.notification.updateMany({where:{id:"followup-"+id,isRead:false},data:{recipientId:newAssignee.id}});
     await prisma.notification.create({
       data: {
         recipientId: newAssignee.id,

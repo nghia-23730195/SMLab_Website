@@ -11,13 +11,15 @@ const STATIC_PAGES: {
   priority: number;
 }[] = [
   { path: "", changeFrequency: "weekly", priority: 1.0 },
-  { path: "/san-pham", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/san-pham", changeFrequency: "weekly", priority: 0.95 },
+  { path: "/linh-kien", changeFrequency: "daily", priority: 0.95 },
+  { path: "/tu-van-mo-hinh", changeFrequency: "monthly", priority: 0.9 },
   { path: "/giai-phap", changeFrequency: "weekly", priority: 0.9 },
   { path: "/giai-phap/truong-hoc", changeFrequency: "weekly", priority: 0.88 },
   { path: "/giai-phap/doanh-nghiep", changeFrequency: "weekly", priority: 0.88 },
   { path: "/giai-phap/khach-dat-gia-cong", changeFrequency: "weekly", priority: 0.88 },
   { path: "/dich-vu", changeFrequency: "weekly", priority: 0.9 },
-  { path: "/in-3d", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/in-3d", changeFrequency: "weekly", priority: 0.95 },
   { path: "/lien-he", changeFrequency: "monthly", priority: 0.85 },
   { path: "/gioi-thieu", changeFrequency: "monthly", priority: 0.75 },
   { path: "/tai-nguyen", changeFrequency: "weekly", priority: 0.75 },

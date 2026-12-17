@@ -28,7 +28,8 @@ const ADMIN_NAV: NavGroup[] = [
     label: "2. Kinh doanh",
     icon: "storefront",
     items: [
-      { href: "/admin/leads", label: "Yêu cầu tư vấn & Lead (M04)", icon: "inbox" },
+      { href: "/admin/leads/board", label: "Theo dõi bán hàng", icon: "view_kanban" },
+      { href: "/admin/leads", label: "Khách hàng đa kênh (M04)", icon: "inbox" },
       { href: "/admin/crm", label: "Khách hàng CRM 360° (M03)", icon: "groups" },
       { href: "/admin/pim", label: "Sản phẩm & Dịch vụ PIM (M07)", icon: "category" },
       { href: "/admin/cpq", label: "Báo giá Cấu hình CPQ (M08)", icon: "request_quote" },
@@ -66,6 +67,7 @@ const ADMIN_NAV: NavGroup[] = [
       { href: "/admin/finance", label: "Tài chính & Giá thành", icon: "account_balance_wallet" },
       { href: "/admin/hrm", label: "Quản lý Nhân sự HRM (M30)", icon: "badge" },
       { href: "/admin/marketing", label: "Marketing và lịch tư vấn", icon: "calendar_month" },
+      { href: "/admin/doi-chieu", label: "Đối chiếu kinh doanh", icon: "assignment" },
       { href: "/admin/cms", label: "Quản trị Website CMS (M32)", icon: "web" },
       { href: "/admin/ai", label: "Trợ lý AI SMLab (M34)", icon: "smart_toy" },
     ],
@@ -126,8 +128,12 @@ export function AdminShell({
               )}
               <div className="flex flex-col gap-0.5 mt-0.5">
                 {group.items.map((item) => {
+                  if(item.href==="/admin/print-farm"&&!["SUPER_ADMIN","RND_ENGINEER"].includes(user.roleCode))return null;
                   if(item.href==="/admin/hrm"&&!["SUPER_ADMIN","FINANCE_HR"].includes(user.roleCode))return null;
-                  if(item.href==="/admin/marketing"&&user.roleCode!=="SUPER_ADMIN")return null;
+                  if(["/admin/marketing","/admin/rbac","/admin/automation","/admin/doi-chieu"].includes(item.href)&&user.roleCode!=="SUPER_ADMIN")return null;
+                  if(item.href==="/admin/finance"&&!["SUPER_ADMIN","DIRECTOR","FINANCE_HR"].includes(user.roleCode))return null;
+                  if(item.href==="/admin/crm"&&!["SUPER_ADMIN","DIRECTOR","SALES"].includes(user.roleCode))return null;
+                  if(["/admin/leads","/admin/leads/board","/admin/orders"].includes(item.href)&&!["SUPER_ADMIN","SALES"].includes(user.roleCode))return null;
                   const active =
                     item.href === "/admin"
                       ? pathname === "/admin"

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { QuoteCartProvider } from "@/components/QuoteCartContext";
+import { ShopCartProvider } from "@/components/ShopCartContext";
 import { PublicHeader } from "@/components/PublicHeader";
 import { PublicFooter } from "@/components/PublicFooter";
 import { getSiteSettings } from "@/lib/site-settings";
@@ -10,7 +11,7 @@ export default async function GlobalNotFound() {
   const [settings,content] = await Promise.all([getSiteSettings(),liveContent()]);
 
   return (
-    <QuoteCartProvider>
+    <QuoteCartProvider><ShopCartProvider>
       <div className="min-h-screen flex flex-col bg-surface-canvas">
         <PublicHeader links={content.menu} />
         <main id="main-content" className="flex-1 flex items-center justify-center px-gutter-md py-16">
@@ -50,6 +51,6 @@ export default async function GlobalNotFound() {
         </main>
         <PublicFooter contact={settings} content={content} />
       </div>
-    </QuoteCartProvider>
+    </ShopCartProvider></QuoteCartProvider>
   );
 }

@@ -49,7 +49,7 @@ export function AddToQuoteButton({
         >
           Số lượng dự kiến ({unit}):
         </label>
-        <div className="inline-flex items-center rounded border border-outline-strong bg-surface">
+        <div className="inline-flex items-center max-md:gap-2 max-md:[&>button]:min-w-11 max-md:[&>*]:min-h-11 rounded border border-outline-strong bg-surface">
           <button
             type="button"
             onClick={() => commitQty(qty - 1)}
@@ -89,13 +89,13 @@ export function AddToQuoteButton({
           </button>
         </div>
 
-        <div className="flex items-center gap-1.5 text-label-sm">
+        <div className="flex flex-wrap items-center gap-2 text-label-sm">
           {[5, 15, 30].map((preset) => (
             <button
               key={preset}
               type="button"
               onClick={() => commitQty(preset)}
-              className={`px-2 py-1 rounded border font-mono ${
+              className={`max-md:min-h-11 max-md:min-w-11 px-2 py-1 rounded border font-mono ${
                 qty === preset && qtyDraft === String(preset)
                   ? "border-primary bg-primary-container text-primary font-semibold"
                   : "border-outline bg-surface-canvas text-on-surface-muted hover:border-primary"

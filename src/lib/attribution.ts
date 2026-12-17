@@ -5,6 +5,9 @@ export type LeadSourceCode =
   | "PAID_CAMPAIGN"
   | "REFERRAL_WEB"
   | "WEBSITE_RFQ"
+  | "ZALO"
+  | "FACEBOOK"
+  | "WALK_IN"
   | "HOTLINE"
   | "EVENT"
   | "REFERRAL"
@@ -17,6 +20,9 @@ export const LEAD_SOURCE_LABELS: Record<string, string> = {
   PAID_CAMPAIGN: "Quảng cáo trả phí (Ads/CPC)",
   REFERRAL_WEB: "Website giới thiệu bên ngoài",
   WEBSITE_RFQ: "Biểu mẫu Website (smlabvn.com)",
+  ZALO: "Zalo",
+  FACEBOOK: "Facebook",
+  WALK_IN: "Tại cửa hàng",
   HOTLINE: "Điện thoại / Hotline",
   EVENT: "Hội thảo & Triển lãm STEM",
   REFERRAL: "Đối tác / Khách cũ giới thiệu",

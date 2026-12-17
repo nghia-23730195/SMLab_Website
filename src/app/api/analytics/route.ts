@@ -74,7 +74,7 @@ export async function GET() {
   const recentWebsiteLeads = leads.filter(
     (l) =>
       l.createdAt >= since &&
-      !["HOTLINE", "EVENT", "REFERRAL", "EMAIL"].includes(l.source)
+      !["ZALO", "FACEBOOK", "WALK_IN", "HOTLINE", "EVENT", "REFERRAL", "EMAIL"].includes(l.source)
   );
 
   const funnel = {

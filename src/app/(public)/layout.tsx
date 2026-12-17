@@ -1,8 +1,10 @@
+import { PublicBoundary } from "@/components/PublicBoundary";
 import {liveContent} from "@/lib/site-store"
 import Link from "next/link"
 import {zaloNumber} from "@/lib/marketing"
 import React, { Suspense } from "react";
 import { QuoteCartProvider } from "@/components/QuoteCartContext";
+import { ShopCartProvider } from "@/components/ShopCartContext";
 import { PublicHeader } from "@/components/PublicHeader";
 import { PublicFooter } from "@/components/PublicFooter";
 import { AttributionTracker } from "@/components/AttributionTracker";
@@ -16,10 +18,7 @@ export default async function PublicLayout({ children }: { children: React.React
   const [settings,content,zalo] = await Promise.all([getSiteSettings(),liveContent(),zaloNumber()]);
 
   return (
-    <QuoteCartProvider>
-      <Suspense fallback={null}>
-        <AttributionTracker />
-      </Suspense>
+    <PublicBoundary>
       <div className="min-h-screen flex flex-col bg-surface-canvas pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0 print:pb-0">
         <a
           href="#main-content"
@@ -27,8 +26,23 @@ export default async function PublicLayout({ children }: { children: React.React
         >
           Chuyển đến nội dung chính
         </a>
-        <PublicHeader links={content.menu} />
-        <main id="main-content" className="flex-1">{children}</main>
+        <QuoteCartProvider>
+          <ShopCartProvider>
+            <PublicHeader links={content.menu} />
+            <main id="main-content" className="flex-1">
+              <PublicBoundary fallback={
+                <div role="status" className="max-w-[1280px] mx-auto min-h-[100svh] px-gutter-md lg:px-gutter-lg py-10">
+                  <span className="sr-only">Đang tải nội dung…</span>
+                  <div aria-hidden="true" className="space-y-5 motion-safe:animate-pulse">
+                    <div className="h-9 w-2/3 max-w-md rounded bg-surface-subtle"/>
+                    <div className="h-4 w-4/5 max-w-2xl rounded bg-surface-subtle"/>
+                    <div className="h-64 rounded-lg bg-surface-subtle"/>
+                  </div>
+                </div>
+              }>{children}</PublicBoundary>
+            </main>
+          </ShopCartProvider>
+        </QuoteCartProvider>
         <nav aria-label="Tư vấn kỹ thuật" className="print:hidden flex flex-wrap items-center justify-center gap-6 p-6 bg-surface font-semibold text-primary">
           <Link className="rounded-lg bg-primary px-5 py-3 text-on-primary" href="/dat-lich">Đặt lịch tư vấn kỹ thuật</Link>
           {zalo&&<a className="inline-flex min-h-[44px] items-center" href={"https://zalo.me/"+zalo.replace(/\D/g,"")} target="_blank" rel="noopener noreferrer">Chat Zalo</a>}
@@ -38,7 +52,8 @@ export default async function PublicLayout({ children }: { children: React.React
         <PublicFooter contact={settings} content={content} />
         <MobileContactBar hotline={settings.hotline} zalo={zalo} />
         <SiteAnalytics />
+        <Suspense fallback={null}><AttributionTracker /></Suspense>
       </div>
-    </QuoteCartProvider>
+    </PublicBoundary>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { productThumbnail } from "@/lib/product-thumbnail";
 import React, { useState } from "react";
 import Link from "next/link";
 
@@ -68,7 +69,7 @@ export function ProductMediaGallery({
               src={videoInfo.src}
               controls
               preload="metadata"
-              poster={slides[0]?.url}
+              poster={slides[0]?.url ? productThumbnail(slides[0].url) : undefined}
               className="w-full h-full object-contain bg-on-surface"
             >
               Trình duyệt không hỗ trợ phát video trực tiếp.
@@ -76,7 +77,8 @@ export function ProductMediaGallery({
           )
         ) : activeSlide ? (
           <img
-            src={activeSlide.url}
+            src={productThumbnail(activeSlide.url)}
+            fetchPriority="high"
             alt={productName}
             className="w-full h-full object-cover"
           />
@@ -99,6 +101,9 @@ export function ProductMediaGallery({
             ? videoCaption || `Video hướng dẫn lắp đặt & vận hành ${productName}`
             : `Hình minh họa · ${activeSlide?.caption || productName}`}
         </span>
+        {!showingVideo && activeSlide && productThumbnail(activeSlide.url)!==activeSlide.url && (
+          <a className="shrink-0 inline-flex items-center min-h-11 font-semibold text-primary" target="_blank" rel="noopener noreferrer" href={activeSlide.url}>Ảnh gốc ↗</a>
+        )}
       </p>
 
       {/* Multi-Angle Thumbnails + Optional Video Tile */}
@@ -122,7 +127,7 @@ export function ProductMediaGallery({
               >
                 <div className="aspect-[4/3] bg-surface-subtle overflow-hidden">
                   <img
-                    src={slide.url}
+                    src={productThumbnail(slide.url)}
                     alt=""
                     className="w-full h-full object-cover"
                     loading="lazy"

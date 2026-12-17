@@ -1,13 +1,13 @@
 "use client";
 
-import {PhoneInput} from "@/components/PhoneInput"
-import {useFormGuard} from "@/components/useFormGuard"
+import {ManualLeadForm} from "./ManualLeadForm";
+import {needs,validProfile} from "@/lib/manual-lead";
 import {deadlineMs} from "@/lib/business-hours"
 import React, { useEffect, useMemo, useState } from "react";
 import { StatusBadge } from "@/components/StatusBadge";
 import {stages} from "@/lib/model-quote"
 import { formatDate } from "@/lib/format";
-import { LEAD_SOURCE_LABELS, type LeadSourceCode } from "@/lib/attribution";
+import { LEAD_SOURCE_LABELS } from "@/lib/attribution";
 
 interface RequestedItem {
   sku: string;
@@ -58,20 +58,7 @@ export interface FunnelSnapshot {
 const LEAD_STATUSES = ["NEW", "CONTACTED", "QUALIFIED", "QUOTED", "WON", "LOST"];
 const QUALIFIED_STATUSES = new Set(["QUALIFIED", "QUOTED", "WON"]);
 
-const INTEREST_BADGES: Record<string, string> = {
-  PRODUCT: "Thiết bị / KIT",
-  SOLUTION: "Phòng Lab STEM",
-  SERVICE: "In 3D / Dịch vụ",
-  CUSTOM_RD: "Thiết kế R&D",
-  UNSURE: "Chưa rõ GP · Tư vấn mở",
-};
-
-const OFFLINE_SOURCES: { key: LeadSourceCode; label: string }[] = [
-  { key: "HOTLINE", label: "Điện thoại / Hotline" },
-  { key: "EVENT", label: "Hội thảo & Triển lãm STEM" },
-  { key: "REFERRAL", label: "Đối tác / Khách cũ giới thiệu" },
-  { key: "EMAIL", label: "Email liên hệ trực tiếp" },
-];
+const INTEREST_BADGES:Record<string,string>=needs;
 
 function parseItems(itemsJson: string): RequestedItem[] {
   try {
@@ -94,6 +81,7 @@ function formatDurationHours(hours: number): string {
 
 export function LeadsClient({
   orders,
+  canCreate,
   initialLeads,
   initialFunnel,
   users,
@@ -101,9 +89,10 @@ export function LeadsClient({
   initialLeads: LeadRow[];
   orders:{code:string;stage:string;filename:string|null}[];
   initialFunnel: FunnelSnapshot;
-  users: { id: string; name: string }[];
+  canCreate:boolean;
+  users: { id: string; name: string; canReceive:boolean }[];
 }) {
-  const guard=useFormGuard()
+
   const [error, setError] = useState("");
   const [lostId, setLostId] = useState<string | null>(null);
   const [reason, setReason] = useState("");
@@ -114,16 +103,6 @@ export function LeadsClient({
   const [filterSource, setFilterSource] = useState("ALL");
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
-
-  // Quick offline lead modal/drawer state
-  const [showManualForm, setShowManualForm] = useState(false);
-  const [manualSource, setManualSource] = useState<LeadSourceCode>("HOTLINE");
-  const [manualName, setManualName] = useState("");
-  const [manualPhone, setManualPhone] = useState("");
-  const [manualOrg, setManualOrg] = useState("");
-  const [manualInterest, setManualInterest] = useState("PRODUCT");
-  const [manualNote, setManualNote] = useState("");
-  const [creatingManual, setCreatingManual] = useState(false);
 
   const handleRefresh = async () => {
     setRefreshing(true);
@@ -180,41 +159,6 @@ export function LeadsClient({
       setError("Lỗi kết nối. Thay đổi chưa được lưu.");
     } finally {
       setUpdatingId(null);
-    }
-  };
-
-  const handleCreateManualLead = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setCreatingManual(true);
-    try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: {...guard.headers(), "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contactName: manualName,
-          phone: manualPhone,
-          organization: manualOrg,
-          interestType: manualInterest,
-          manualSource,
-          message: manualNote,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "Không thể tạo Lead ngoại tuyến.");
-      } else {
-        setManualName("");
-        setManualPhone("");
-        setManualOrg("");
-        setManualNote("");
-        setShowManualForm(false);
-        await handleRefresh();
-      }
-    } catch {
-      setError("Lỗi kết nối khi lưu Lead ngoại tuyến.");
-    } finally {
-      setCreatingManual(false);
     }
   };
 
@@ -307,6 +251,9 @@ export function LeadsClient({
 
   return (
     <div className="flex flex-col gap-6">
+      {canCreate && <ManualLeadForm leads={leads} users={users.filter(u=>u.canReceive)} onSaved={async()=>{
+        setFilterStatus("ALL");setFilterSource("ALL");await handleRefresh();
+      }}/>}
       {/* 1. 4-STAGE WEBSITE CONVERSION FUNNEL (30 DAYS) */}
       <section className="bg-surface border border-outline rounded-md p-5 flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -539,103 +486,6 @@ export function LeadsClient({
         </form>
       )}
 
-      {/* MANUAL OFFLINE LEAD LOGGING FORM */}
-      {showManualForm && (
-        <form
-          onSubmit={handleCreateManualLead}
-          className="bg-surface border border-primary/40 rounded-md p-5 grid grid-cols-1 md:grid-cols-3 gap-3 text-body-sm"
-        >
-          {guard.field}
-              <div className="md:col-span-3 flex items-center justify-between border-b border-outline pb-2">
-            <h3 className="font-title text-title-sm text-on-surface">
-              Ghi nhận Lead từ Kênh Ngoại tuyến (Hotline, Hội thảo, Đối tác giới thiệu)
-            </h3>
-            <button
-              type="button"
-              onClick={() => setShowManualForm(false)}
-              className="text-label-md text-on-surface-muted hover:text-on-surface"
-            >
-              Đóng ✕
-            </button>
-          </div>
-          <label className="flex flex-col gap-1">
-            <span className="text-label-md font-medium">Nguồn tiếp nhận *</span>
-            <select
-              value={manualSource}
-              onChange={(e) => setManualSource(e.target.value as LeadSourceCode)}
-              className="rounded border border-outline-strong px-2.5 py-1.5 bg-surface"
-            >
-              {OFFLINE_SOURCES.map((s) => (
-                <option key={s.key} value={s.key}>
-                  {s.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1">
-            <span className="text-label-md font-medium">Họ tên người liên hệ *</span>
-            <input
-              required
-              minLength={2}
-              value={manualName}
-              onChange={(e) => setManualName(e.target.value)}
-              placeholder="Ví dụ: Cô Trần Thu Hà"
-              className="rounded border border-outline-strong px-2.5 py-1.5"
-            />
-          </label>
-          <label className="flex flex-col gap-1">
-            <span className="text-label-md font-medium">Số điện thoại *</span>
-            <PhoneInput
-              value={manualPhone}
-              onChange={(e) => setManualPhone(e.target.value)}
-              placeholder="0912..."
-              className="rounded border border-outline-strong px-2.5 py-1.5"
-            />
-          </label>
-          <label className="flex flex-col gap-1">
-            <span className="text-label-md font-medium">Trường học / Đơn vị</span>
-            <input
-              value={manualOrg}
-              onChange={(e) => setManualOrg(e.target.value)}
-              placeholder="Tên trường hoặc doanh nghiệp"
-              className="rounded border border-outline-strong px-2.5 py-1.5"
-            />
-          </label>
-          <label className="flex flex-col gap-1">
-            <span className="text-label-md font-medium">Nhóm nhu cầu</span>
-            <select
-              value={manualInterest}
-              onChange={(e) => setManualInterest(e.target.value)}
-              className="rounded border border-outline-strong px-2.5 py-1.5 bg-surface"
-            >
-              <option value="PRODUCT">Thiết bị / Bộ KIT</option>
-              <option value="SOLUTION">Phòng Lab STEM</option>
-              <option value="SERVICE">In 3D / Dịch vụ kỹ thuật</option>
-              <option value="CUSTOM_RD">Thiết kế Mạch &amp; R&amp;D</option>
-              <option value="UNSURE">Chưa rõ giải pháp — Cần tư vấn định hướng</option>
-            </select>
-          </label>
-          <label className="flex flex-col gap-1">
-            <span className="text-label-md font-medium">Ghi chú trao đổi</span>
-            <input
-              value={manualNote}
-              onChange={(e) => setManualNote(e.target.value)}
-              placeholder="Tóm tắt nội dung cuộc gọi / buổi gặp..."
-              className="rounded border border-outline-strong px-2.5 py-1.5"
-            />
-          </label>
-          <div className="md:col-span-3 flex justify-end gap-2 pt-1">
-            <button
-              type="submit"
-              disabled={creatingManual}
-              className="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-deep text-label-md font-semibold"
-            >
-              {creatingManual ? "Đang lưu..." : "Lưu Lead & ghi nhận đã tiếp nhận"}
-            </button>
-          </div>
-        </form>
-      )}
-
       {/* FILTER BAR & ACTIONS */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
@@ -669,15 +519,6 @@ export function LeadsClient({
               </option>
             ))}
           </select>
-
-          <button
-            type="button"
-            onClick={() => setShowManualForm((v) => !v)}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-primary text-primary bg-surface hover:bg-primary-container text-label-md font-medium"
-          >
-            <span aria-hidden="true" className="material-symbols-outlined text-title-sm">add_call</span>
-            Ghi nhận Lead ngoại tuyến
-          </button>
 
           <button
             type="button"
@@ -734,7 +575,7 @@ export function LeadsClient({
                   <tr key={lead.id} className="hover:bg-surface-canvas align-top">
                     <td className="px-4 py-3 whitespace-nowrap">
                       <div className="font-mono text-mono-sm text-primary font-semibold">
-                        {lead.code}
+                        <a className="text-primary" href={"/admin/leads/board?code="+encodeURIComponent(lead.code)}>{lead.code} ↗</a>
                       </div>
                       <div className="text-label-sm text-on-surface-muted">
                         {formatDate(lead.createdAt)}
@@ -765,7 +606,8 @@ export function LeadsClient({
                     <td className="px-4 py-3 max-w-xs">
                       <div className="font-medium text-on-surface">{lead.organization}</div>
                       <div className="text-label-md text-on-surface-subtle">
-                        {lead.contactName} · {lead.phone}
+                        {lead.contactName}{lead.phone && <> · <a href={"tel:"+lead.phone}>{lead.phone}</a></>}
+                        {lead.landingPath && validProfile(lead.source,lead.landingPath) && <a target="_blank" rel="noopener noreferrer" href={lead.landingPath} className="flex items-center min-h-11 text-primary">Mở {sourceLabelText} ↗</a>}
                       </div>
                       {lead.email && (
                         <div className="text-label-sm text-on-surface-muted">{lead.email}</div>

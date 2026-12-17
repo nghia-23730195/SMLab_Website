@@ -23,6 +23,7 @@ export default async function AdminInventoryPage() {
           </span>
         )}
       </div>
+      <a href="/admin/inventory/issue" className="font-semibold text-primary py-3">Xuất và hoàn vật tư theo đơn tư vấn →</a>
       <InventoryClient initialItems={serializeData(items)} />
     </div>
   );

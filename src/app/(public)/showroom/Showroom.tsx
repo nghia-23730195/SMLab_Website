@@ -29,6 +29,7 @@ function Video({product:p,slug}:{product:Product;slug:string}){
 export default function Showroom({products,initial,settings}:{products:Product[];initial:string;settings:Settings}){
   const [sku,pick]=useState(initial)
   const [value,set]=useState(settings)
+  const [interactive,setInteractive]=useState(false)
   const [msg,notify]=useState("")
   const [quantity,enter]=useState(String(settings.qty))
   const [compare,select]=useState(products.filter(p=>p.sku!==initial)[0]?.sku)
@@ -61,7 +62,13 @@ export default function Showroom({products,initial,settings}:{products:Product[]
     <div className="grid lg:grid-cols-[1.65fr_1fr] gap-5 items-start">
       <section className={box}>
         <h2 className={title}>{model.title} · {model.level}</h2>
-        <Viewer key={sku} model={model} color={colors[color]}/>
+        {interactive ? <Viewer key={sku} model={model} color={colors[color]}/> : (
+          <button type="button" onClick={()=>setInteractive(true)}
+            className="flex w-full flex-col items-center gap-3 rounded-xl border border-outline bg-surface-canvas p-4 hover:border-primary">
+            {p.imageUrl && <img src={p.imageUrl} alt="" className="w-full h-64 object-contain"/>}
+            <span className={primaryButton}>Xem mô hình 3D tương tác</span>
+          </button>
+        )}
         <p className="text-body-sm">{p.summary}</p>
         <Link className={secondaryButton} href={"/san-pham/"+p.slug}>Chi tiết và phụ kiện cần chuẩn bị</Link>
       </section>

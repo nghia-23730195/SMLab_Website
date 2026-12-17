@@ -27,6 +27,7 @@ export function formatDate(date: string | Date | null | undefined): string {
 export const CATEGORY_LABELS: Record<string, string> = {
   STEM_KIT: "Bộ KIT STEM",
   STEM_MODEL: "Mô hình STEM",
+  COMPONENT: "Linh kiện điện tử",
   IOT_MODULE: "Điện tử & IoT",
   ROBOTICS: "Robotics & AI",
   LAB_EQUIPMENT: "Thiết bị phòng lab",
@@ -61,6 +62,8 @@ export const STATUS_META: Record<string, { label: string; tone: "success" | "war
   READY_TO_SHIP: { label: "Sẵn sàng giao", tone: "info" },
 
   PENDING: { label: "Chờ xử lý", tone: "warning" },
+  UNPAID: { label: "Chưa thanh toán", tone: "warning" },
+  REFUNDED: { label: "Đã hoàn tiền", tone: "neutral" },
   DRAFT: { label: "Bản nháp", tone: "neutral" },
   QUEUED: { label: "Chờ in", tone: "warning" },
   IN_REVIEW: { label: "Đang thẩm định", tone: "warning" },

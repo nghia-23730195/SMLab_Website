@@ -1,8 +1,8 @@
 import { pageFrame, pageTitle, primaryButton } from "@/components/PageFrame"
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
-  "Danh mục Thiết bị STEM, Bộ KIT IoT, Robotics & Phòng Lab",
-  "Tra cứu thông số kỹ thuật, thành phần bộ sản phẩm, tài liệu PDF và chọn danh sách báo giá cho bộ KIT IoT ESP32-S3, Cánh tay Robot 6 bậc tự do, cảm biến Vật lý số và Gateway công nghiệp.",
+  "Mô hình STEM, bộ KIT và thiết bị thực hành",
+  "Mô hình STEM cho tiểu học, THCS, THPT; bộ KIT IoT, Robotics và thiết bị phòng Lab. Xem 3D, giá, thông số và đặt mua hoặc nhận báo giá theo số lượng.",
   "/san-pham"
 );
 import React from "react";
@@ -26,8 +26,9 @@ export default async function ProductsPage({
 }) {
   const [products, resolvedParams] = await Promise.all([
     prisma.product.findMany({
-      where: { status: "PUBLISHED" },
+      where: { status: "PUBLISHED", category: { not: "COMPONENT" } },
       select: {
+        priceVnd:true, stockQty:true, minStockQty:true,
         id:true, sku:true, slug:true, name:true, category:true, summary:true,
         description:true, unit:true, imageUrl:true, audienceJson:true,
         specsJson:true, fulfillmentJson:true, featured:true,
@@ -44,8 +45,8 @@ export default async function ProductsPage({
         label="Danh mục Thiết bị STEM, Điện tử IoT & Robotics"
       />
       <div className="flex flex-col gap-2">
-        <h1 className={pageTitle}>Danh mục sản phẩm</h1>
-        <p className="text-body-md text-on-surface-subtle">Chọn nhóm sản phẩm để xem thông số, tài liệu kỹ thuật và thêm vào yêu cầu báo giá.</p>
+        <h1 className={pageTitle}>Mô hình STEM và sản phẩm</h1>
+        <p className="text-body-md text-on-surface-subtle">Sản phẩm có giá đặt mua ngay; thiết bị theo dự án thêm vào yêu cầu báo giá. Tìm linh kiện rời ở trang <Link href="/linh-kien" className="font-semibold text-primary underline">Linh kiện</Link>.</p>
       </div>
 
       <ProductCatalogClient

@@ -176,7 +176,8 @@ model Product {
   sku              String   @unique
   slug             String   @unique
   name             String
-  category         String   // STEM_KIT, IOT_MODULE, ROBOTICS, LAB_EQUIPMENT, 3D_SERVICE, SOFTWARE
+  category         String   // STEM_KIT, STEM_MODEL, COMPONENT, IOT_MODULE, ROBOTICS, LAB_EQUIPMENT, 3D_SERVICE, SOFTWARE
+  subcategory      String?  // Nhóm con, dùng cho Linh kiện: MCU, SENSOR, MOTOR, POWER, DISPLAY, COMM, PASSIVE, WIRE, MECH, TOOL
   summary          String
   description      String
   specsJson        String   @default("{}")
@@ -247,6 +248,19 @@ model SalesOrder {
   deliveryDate    DateTime
   shippingAddress String
   itemsJson       String   @default("[]")
+  // Đơn đặt hàng từ website (cửa hàng linh kiện / mô hình STEM)
+  channel         String   @default("B2B")      // B2B, WEB_SHOP
+  contactName     String?
+  contactPhone    String?
+  contactEmail    String?
+  shippingMethod  String?                        // PICKUP_WORKSHOP, PICKUP_OFFICE, DELIVERY
+  paymentMethod   String?                        // COD, BANK_TRANSFER
+  paymentStatus   String   @default("UNPAID")   // UNPAID, PAID, REFUNDED
+  subtotalVnd     BigInt   @default(0)
+  shippingFeeVnd  BigInt   @default(0)
+  note            String?
+  accessToken     String?
+  stockApplied    Boolean  @default(false)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 }

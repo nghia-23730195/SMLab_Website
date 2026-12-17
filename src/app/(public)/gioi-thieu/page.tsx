@@ -1,3 +1,4 @@
+import { companyPhoto } from "@/lib/product-thumbnail";
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "Giới thiệu Năng lực R&D, Xưởng Điện tử & Tạo mẫu In 3D",
@@ -32,7 +33,7 @@ export default async function AboutPage() {
         </div>
         <div className="lg:col-span-5">
           <img
-            src={settings.teamPhotoUrl}
+            src={companyPhoto(settings.teamPhotoUrl)} fetchPriority="high"
             alt="Đội ngũ kỹ sư nghiên cứu và phát triển tại SM-LAB"
             className="w-full aspect-[16/10] object-cover rounded-md border border-outline"
           />
@@ -53,7 +54,7 @@ export default async function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
           <div className="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col">
             <img
-              src={settings.workshopPhotoUrl}
+              src={companyPhoto(settings.workshopPhotoUrl)} loading="lazy"
               alt="Xưởng điện tử và tạo mẫu in 3D"
               className="aspect-[16/10] w-full object-cover border-b border-outline"
             />
@@ -67,7 +68,7 @@ export default async function AboutPage() {
 
           <div className="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col">
             <img
-              src={settings.teamPhotoUrl}
+              src={companyPhoto(settings.teamPhotoUrl)} loading="lazy"
               alt="Đội ngũ kỹ sư thiết kế phần cứng và phần mềm"
               className="aspect-[16/10] w-full object-cover border-b border-outline"
             />
@@ -81,7 +82,7 @@ export default async function AboutPage() {
 
           <div className="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col">
             <img
-              src={settings.deploymentPhotoUrl}
+              src={companyPhoto(settings.deploymentPhotoUrl)} loading="lazy"
               alt="Lắp đặt thiết bị phòng STEM và hướng dẫn giáo viên"
               className="aspect-[16/10] w-full object-cover border-b border-outline"
             />
@@ -96,7 +97,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Standards, Safety & Warranty Disclosure */}
-      <section id="bao-hanh" className="bg-surface border border-outline rounded-lg p-8 flex flex-col gap-6">
+      <section id="bao-hanh" className="bg-surface border border-outline rounded-lg p-4 sm:p-8 flex flex-col gap-6">
         <div className="border-b border-outline pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <span className="font-label text-label-md text-primary-tech">
@@ -108,9 +109,9 @@ export default async function AboutPage() {
           </div>
           <Link
             href="/bao-hanh"
-            className="text-label-lg text-primary font-semibold hover:underline whitespace-nowrap"
+            className="text-label-lg text-primary font-semibold hover:underline sm:whitespace-nowrap"
           >
-            Xem Trang Chính sách bảo hành riêng →
+            Xem chính sách bảo hành →
           </Link>
         </div>
 
@@ -148,7 +149,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Official Contact Locations */}
-      <section className="bg-surface border border-outline rounded-lg p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <section className="bg-surface border border-outline rounded-lg p-4 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex flex-col gap-2 max-w-2xl">
           <h2 className="font-headline text-headline-sm text-on-surface">
             Địa điểm làm việc và kênh liên hệ chính thức
@@ -167,9 +168,9 @@ export default async function AboutPage() {
         </div>
         <Link
           href="/lien-he?source=Đặt%20lịch%20tham%20quan%20xưởng%20%26%20tư%20vấn%20trực%20tiếp"
-          className="px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-deep font-label text-label-lg font-semibold whitespace-nowrap"
+          className="px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-deep font-label text-label-lg font-semibold sm:whitespace-nowrap"
         >
-          Đặt lịch tham quan &amp; nhận báo giá
+          Đặt lịch tham quan và nhận báo giá
         </Link>
       </section>
     </div>

@@ -30,9 +30,10 @@ export function InventoryClient({ initialItems }: { initialItems: InvRow[] }) {
         body: JSON.stringify({
           resource: "inventory",
           action: "adjust",
-          data: { id: item.id, quantity: nextQty },
+          data: { id: item.id, quantity: nextQty, expected:item.quantity },
         }),
       });
+      if(!res.ok){window.alert("Không thể điều chỉnh. Tải lại trang để kiểm tra quyền và tồn kho mới nhất.");return;}
       if (res.ok) {
         setItems((prev) => prev.map((x) => (x.id === item.id ? { ...x, quantity: nextQty } : x)));
       }

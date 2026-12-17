@@ -17,11 +17,10 @@ export async function GET() {
     session.roleCode
   );
 
-  const whereClause = isManagerOrAdmin
-    ? {}
-    : {
-        OR: [{ recipientId: session.id }, { recipientId: null }],
-      };
+  const whereClause = {
+    createdAt:{lte:new Date()},
+    ...(isManagerOrAdmin?{}:{OR:[{recipientId:session.id},{recipientId:null}]})
+  };
 
   const [notifications, unreadCount] = await Promise.all([
     prisma.notification.findMany({
@@ -70,7 +69,8 @@ export async function PATCH(req: Request) {
 
   if (parsed.data.action === "mark_read" && parsed.data.id) {
     await prisma.notification.updateMany({
-      where: { id: parsed.data.id },
+      where: { id: parsed.data.id,createdAt:{lte:now},
+        ...(["SUPER_ADMIN","ADMIN","SALES_MGR"].includes(session.roleCode)?{}:{OR:[{recipientId:session.id},{recipientId:null}]}) },
       data: { isRead: true, readAt: now },
     });
     return NextResponse.json({ ok: true });
@@ -82,9 +82,9 @@ export async function PATCH(req: Request) {
     );
     await prisma.notification.updateMany({
       where: isManagerOrAdmin
-        ? { isRead: false }
+        ? { isRead: false,createdAt:{lte:now} }
         : {
-            isRead: false,
+            isRead: false,createdAt:{lte:now},
             OR: [{ recipientId: session.id }, { recipientId: null }],
           },
       data: { isRead: true, readAt: now },

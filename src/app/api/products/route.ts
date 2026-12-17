@@ -1,3 +1,4 @@
+import { canAccess, canWrite } from "@/lib/staff-guard";
 import { productPublicationError } from "@/lib/publication";
 import { NextResponse } from "next/server";
 import { prisma, serializeData } from "@/lib/prisma";
@@ -8,7 +9,7 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const category = searchParams.get("category");
   const q = searchParams.get("q");
-  const publicOnly = searchParams.get("public") === "true" || !session;
+  const publicOnly = searchParams.get("public") === "true" || !session || !await canAccess(session,"m07:read");
 
   const whereClause = {
     ...(publicOnly ? { status: "PUBLISHED" } : {}),
@@ -67,7 +68,19 @@ export async function POST(req: Request) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const body = await req.json();
+  if (!await canWrite(session, "m07:write", req)) return NextResponse.json({error:"Không có quyền chỉnh sửa sản phẩm."}, {status:403});
+  const body = await req.json().catch(()=>null);
+  if (!body?.name?.trim?.()) return NextResponse.json({error:"Thiếu tên sản phẩm."},{status:400});
+  if (body.category === "COMPONENT") {
+    if (![body.priceVnd,body.stockQty ?? 0,body.costVnd ?? 0].every(n=>Number.isInteger(n)&&n>=0&&n<=2147483647)) {
+      return NextResponse.json({error:"Giá và tồn kho phải là số nguyên không âm."},{status:400});
+    }
+    const item = body.sku && await prisma.inventoryItem.findUnique({where:{sku:body.sku}});
+    if (item && body.stockQty > item.quantity) return NextResponse.json({error:"Số lượng vượt quá tồn kho."},{status:400});
+  }
+  if (body.sku && await prisma.product.findUnique({where:{sku:body.sku}, select:{id:true}})) {
+    return NextResponse.json({error:"Mã SKU đã có trong danh mục."},{status:409});
+  }
   if (body.status === "PUBLISHED") { const error = productPublicationError(body); if (error) return NextResponse.json({ error }, { status: 400 }); }
   const slug =
     (body.slug || body.name || "san-pham")
@@ -85,6 +98,7 @@ export async function POST(req: Request) {
       slug,
       name: body.name,
       category: body.category || "STEM_KIT",
+      subcategory: typeof body.subcategory === "string" && body.subcategory ? body.subcategory.slice(0, 30) : null,
       summary: body.summary || "",
       description: body.description || body.summary || "",
       specsJson: typeof body.specsJson === "string" ? body.specsJson : JSON.stringify(body.specs || {}),
@@ -125,5 +139,6 @@ export async function PATCH(req: Request) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
+  if (!await canWrite(session, "m07:write", req)) return NextResponse.json({error:"Không có quyền chỉnh sửa sản phẩm."}, {status:403});
   return updateProduct(req,session);
 }

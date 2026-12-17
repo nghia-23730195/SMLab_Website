@@ -2,8 +2,8 @@ import HomeContent from "@/components/HomeContent"
 import { pageMetadata } from "@/lib/seo"
 import { liveContent } from "@/lib/site-store"
 export const metadata = pageMetadata(
-  "Phòng Lab STEM, Thiết bị IoT – Robotics & Chế tạo Công nghệ",
-  "SM-LAB cung cấp phòng Lab STEM đồng bộ chuẩn GDPT 2018, bộ KIT thực hành IoT – Robotics điện áp thấp 5V–12V an toàn, thiết kế mạch điện tử và gia công In 3D tại Hà Nội.",
+  "Mô hình STEM, in 3D và linh kiện điện tử",
+  "SM-LAB làm mô hình STEM, in 3D theo file STL/OBJ/STEP, tư vấn đồ án và đề tài KHKT, bán linh kiện điện tử (ESP32, Arduino, cảm biến, động cơ) có giá và tồn kho tại Hà Nội.",
   "/"
 );
 

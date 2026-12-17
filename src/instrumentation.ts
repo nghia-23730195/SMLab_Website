@@ -7,6 +7,14 @@ export async function register(){
       request.headers["x-smlab-peer"]=request.socket.remoteAddress || ""
     })
 
+    // Bổ sung cột mới cho cửa hàng (linh kiện, đơn hàng web) nếu cơ sở dữ liệu chưa chạy "npm run db:push".
+    try{
+      const {ensureShopColumns}=await import("./lib/shop-server")
+      await ensureShopColumns()
+    }catch(error){
+      console.error("Không bổ sung được cột cửa hàng. Hãy chạy: npm run db:push",error instanceof Error?error.message:error)
+    }
+
     // Nhắc việc SLA tự động khi chạy một máy chủ (next start).
     // Đặt LEAD_SLA_SWEEP_MINUTES=15 để bật. Khi chạy nhiều máy chủ, tắt biến này
     // và gọi /api/cron/lead-sla từ một bộ lập lịch duy nhất để tránh gửi trùng.

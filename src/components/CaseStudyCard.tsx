@@ -1,3 +1,4 @@
+import { companyPhoto } from "@/lib/product-thumbnail";
 import React from "react";
 import Link from "next/link";
 
@@ -39,7 +40,7 @@ export function CaseStudyCard({ item, compactMobile = false }: { item: CaseStudy
         {item.imageUrl && (
           <div className="relative aspect-[16/9] w-full bg-surface-subtle border-b border-outline overflow-hidden">
             <img
-              src={item.imageUrl}
+              src={companyPhoto(item.imageUrl)}
               alt={item.title}
               className="w-full h-full object-cover"
               loading="lazy"

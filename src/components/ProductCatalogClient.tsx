@@ -1,5 +1,6 @@
 "use client";
 
+import { productThumbnail } from "@/lib/product-thumbnail";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { StemConsultation } from "./StemConsultation";
@@ -11,7 +12,9 @@ import {
   matchesProductQuery,
   tokenizeSearch,
 } from "@/lib/search";
-import { CATEGORY_LABELS } from "@/lib/format";
+import { CATEGORY_LABELS, formatVnd } from "@/lib/format";
+import { AddToCartButton } from "./AddToCartButton";
+import { isPurchasable, stockState, STOCK_LABELS } from "@/lib/shop";
 import { useQuoteCart } from "./QuoteCartContext";
 
 export interface ProductItem {
@@ -28,6 +31,9 @@ export interface ProductItem {
   specsJson?: string;
   fulfillmentJson?: string;
   featured: boolean;
+  priceVnd?: number;
+  stockQty?: number;
+  minStockQty?: number;
 }
 
 export interface InitialCatalogFilters {
@@ -203,7 +209,10 @@ export function ProductCatalogClient({
       byCategory.set(key, group);
     }
     for (const product of matches) byCategory.get(product.category)!.items.push(product);
-    return [...byCategory.values()].sort((a,b) => b.total - a.total);
+    // Nhóm trọng tâm (mô hình STEM, bộ KIT, in 3D) luôn đứng trước, sau đó theo số lượng.
+    const focus = ["STEM_MODEL", "STEM_KIT", "3D_SERVICE"];
+    const rank = (k: string) => (focus.includes(k) ? focus.indexOf(k) : focus.length);
+    return [...byCategory.values()].sort((a,b) => rank(a.key) - rank(b.key) || b.total - a.total);
   }, [products, matches]);
   const visibleGroups = groups.filter(group =>
     group.items.length && (selectedCat === "ALL" || selectedCat === group.key)
@@ -321,7 +330,7 @@ export function ProductCatalogClient({
           >
             {p.imageUrl ? (
               <img
-                src={p.imageUrl}
+                src={productThumbnail(p.imageUrl)}
                 alt={p.name}
                 className="w-full h-full object-cover"
                 loading="lazy"
@@ -372,6 +381,16 @@ export function ProductCatalogClient({
           </div>
         </div>
 
+        {isPurchasable({ category: p.category, priceVnd: p.priceVnd ?? 0 }) ? (
+        <div className="pt-3 border-t border-outline flex flex-col gap-2">
+          <div className="flex items-baseline justify-between gap-2">
+            <strong className="font-headline text-title-md text-primary tabular-nums">{formatVnd(p.priceVnd ?? 0)}</strong>
+            <span className="text-label-sm text-on-surface-subtle">{STOCK_LABELS[stockState(p.stockQty ?? 0, p.minStockQty)]}</span>
+          </div>
+          <AddToCartButton compact outOfStock={(p.stockQty ?? 0) <= 0} product={{ sku: p.sku, name: p.name, unit: p.unit, priceVnd: p.priceVnd ?? 0, imageUrl: p.imageUrl, slug: p.slug }} />
+          <Link href={`/san-pham/${p.slug}`} className="text-label-md text-primary font-medium hover:underline">Chi tiết kỹ thuật</Link>
+        </div>
+        ) : (
         <div className="pt-3 border-t border-outline flex flex-wrap items-center justify-between gap-2">
           <Link
             href={`/san-pham/${p.slug}`}
@@ -379,7 +398,7 @@ export function ProductCatalogClient({
           >
             Chi tiết kỹ thuật
           </Link>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2 max-md:[&>*]:min-h-11">
             <input
               type="text"
               inputMode="numeric"
@@ -412,6 +431,7 @@ export function ProductCatalogClient({
             </button>
           </div>
         </div>
+        )}
       </div>
     );
   };
